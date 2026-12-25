@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fifth Chair: a first-person RPG for Game Boy Advance</title>
+<meta name="description" content="Four people climb from the sub-basement to the fortieth floor to find out why the minutes list one chair too many. Play in your browser, or download the Game Boy Advance ROM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Fifth Chair">
+<meta property="og:description" content="Four people, five floors, one chair too many. A first-person RPG on a Game Boy Advance. Play it in your browser.">
+<meta property="og:url" content="https://florameower.github.io/fifth-chair/">
+<meta property="og:image" content="https://florameower.github.io/fifth-chair/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An empty boardroom at night, a coat hung over one chair, titled The Fifth Chair">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>The Fifth Chair</h1>
+    <p>The minutes say five people sat down. Four chairs were signed for. Take Santos, Welleson, Kane and Feld up through the building and find out who is keeping the other one warm.</p>
+  </header>
+
+  <section class="play" aria-label="Play The Fifth Chair">
+    <div id="screen">
+      <div id="game"></div>
+      <button id="play" type="button"><span>Play The Fifth Chair</span></button>
+    </div>
+    <p id="status" role="status">Loads 15 MB. The game saves in this browser.</p>
+    <p class="actions"><a class="get" href="fifth-chair.zip" download>Download the game (15 MB)</a> <button id="full" type="button" hidden>Full screen</button> <button id="pic" type="button" hidden>Save a picture</button> <button id="clip" type="button" hidden>Record a clip</button></p>
+    <p class="note">The download is a Game Boy Advance ROM. Unzip it and open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
+  </section>
+
+  <section class="how">
+    <div>
+      <h2>Controls</h2>
+      <p id="pad" role="status">Plug in a controller and press any button.</p>
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">Controller</th><th scope="col">Keyboard</th></tr></thead>
+        <tbody>
+          <tr data-k="walk"><th scope="row">Step forward or back</th><td>Stick or D-pad</td><td>Up and Down arrows</td></tr>
+          <tr data-k="turn"><th scope="row">Turn</th><td>Stick or D-pad</td><td>Left and Right arrows</td></tr>
+          <tr data-k="side"><th scope="row">Step sideways</th><td>Bumpers or triggers</td><td>Q and E</td></tr>
+          <tr data-k="8"><th scope="row">Open, read, speak, confirm</th><td>A</td><td>X</td></tr>
+          <tr data-k="0"><th scope="row">Go back</th><td>B or X</td><td>Z</td></tr>
+          <tr data-k="3"><th scope="row">Map, items, party</th><td>Menu / Options</td><td>Enter</td></tr>
+        </tbody>
+      </table>
+      <p class="note">On a phone, touch buttons appear over the game. Records windows rest the party, sell supplies and save.</p>
+    </div>
+    <div>
+      <h2>Settling a dispute</h2>
+      <p>Everything that stops you wears a stack of seals. Break them from the lowest one up, with whoever breaks that kind.</p>
+      <ul class="seals">
+        <li class="date"><b>Santos</b> breaks the date</li>
+        <li class="number"><b>Welleson</b> breaks the number</li>
+        <li class="name"><b>Kane</b> breaks the name</li>
+        <li class="seal"><b>Feld</b> breaks the seal</li>
+      </ul>
+      <p>With no seals left an opponent is void: it loses its turn and takes double. Nobody dies. There is a form about it.</p>
+    </div>
+  </section>
+
+  <section class="fights" aria-label="Disputes">
+    <img src="img/fight1.png" width="720" height="480" loading="lazy" alt="A Lapsed Permit, a sheet of paper with a rosette for an eye, blocks an archive aisle">
+    <img src="img/fight3.png" width="720" height="480" loading="lazy" alt="Loose Leaf and company: two crumpled paper creatures and a toothed green binder">
+    <img src="img/fight2.png" width="720" height="480" loading="lazy" alt="A faceless Proxy in a hat stands between two Lapsed Permits in a corridor of brass mailboxes">
+  </section>
+
+  <section class="climb">
+    <h2>The building, top floor first</h2>
+    <p>Like any file worth opening, it is read from the bottom up. You come in at the foot of this list.</p>
+    <ol reversed>
+      <li><img src="img/fortieth.png" width="720" height="480" loading="lazy" alt="A black and gold hall with emerald panels and the city at night outside"><div><h3>The Fortieth Floor</h3><p>Licensed for sixty. The permit has lapsed and the lights are on.</p></div></li>
+      <li><img src="img/ch62.png" width="720" height="480" loading="lazy" alt="A dark padded studio corridor lined with screens"><div><h3>Channel 62</h3><p>Two kinds of door. They never open together.</p></div></li>
+      <li><img src="img/orange.png" width="720" height="480" loading="lazy" alt="A pale marble corridor with brass mailboxes and a chequered floor"><div><h3>Orange Street</h3><p>Hundreds of companies, one hallway, and a great many mailboxes.</p></div></li>
+      <li><img src="img/records.png" width="720" height="480" loading="lazy" alt="A green carpeted records room with framed certificates"><div><h3>Records, Room 3C</h3><p>Four clocks stopped on one bad night. They would like to be asked in order.</p></div></li>
+      <li><img src="img/sub.png" width="720" height="480" loading="lazy" alt="A brick sub-basement with a lit records window and a sign reading please do not lean"><div><h3>Annex Sub-basement</h3><p>Boxes, pipes, and a clerk at a lit window. Start here.</p></div></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the centre of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>, a thriller fought entirely in paper. <a href="https://emeraldconspiracy.wordpress.com/book-1/">Read Book 1 free</a>, or play the firm's rally game, <a href="https://florameower.github.io/odd-meter/">Odd Meter</a>.</p>
+    <p class="note">All persons and firms here are fictional. Game Boy Advance is a trademark of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> with the mGBA core.</p>
+  </footer>
+</main>
+<script src="play.js"></script>
+</body>
+</html>
