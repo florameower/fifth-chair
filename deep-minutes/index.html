@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="An empty red chair in front of a huge pale sun">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#start">Skip to the instructions</a>
@@ -55,6 +55,7 @@
     <p id="status" role="status">Loads about 3 MB. The game saves in this browser.</p>
     <p class="actions">
       <button id="combo" type="button" data-live hidden>Save, or leave an activity</button>
+      <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
       <a class="get" href="deep-minutes.gba" download="deep-minutes.gba">Download the game (1.4 MB)</a>
@@ -69,14 +70,16 @@
       <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
       <tbody>
         <tr><th scope="row">D-pad</th><td>Arrow keys</td><td>Stick or D-pad</td></tr>
-        <tr><th scope="row">A</th><td>X</td><td>A</td></tr>
-        <tr><th scope="row">B</th><td>Z</td><td>B or X</td></tr>
-        <tr><th scope="row">L and R</th><td>Q and E</td><td>Bumpers or triggers</td></tr>
-        <tr><th scope="row">START</th><td>Enter</td><td>Menu</td></tr>
-        <tr><th scope="row">SELECT</th><td>V</td><td>View</td></tr>
+        <tr><th scope="row">A</th><td>X</td><td>Right-hand button, A on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">B</th><td>Z</td><td>Bottom button, B on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">L and R</th><td>Q and E</td><td>Shoulder buttons</td></tr>
+        <tr><th scope="row">START</th><td>Enter</td><td>Start or Menu</td></tr>
+        <tr><th scope="row">SELECT</th><td>V</td><td>Select or View</td></tr>
       </tbody>
     </table>
     <p class="note"><span id="gp">Controllers work too. Plug one in and press any button.</span> On a phone, buttons appear under the game when you tap Play.</p>
+    <p class="note">A and B sit where they do on a real Game Boy Advance. On an Xbox-style controller that makes its B button A, and its A button B. <b>Set up controls</b> swaps them, or changes any button or key, and this browser remembers it for each controller.</p>
+    <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
   </section>
 
   <section class="state" aria-label="What to expect from the alpha">
@@ -218,9 +221,9 @@
 
   <footer>
     <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the centre of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>. The first game, <a href="../">The Fifth Chair</a>, is free to play.</p>
-    <p class="note">All persons and firms here are fictional. Game Boy Advance is a trademark of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
+    <p class="note">All persons and firms here are fictional. Game Boy Advance and Super Nintendo are trademarks of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
   </footer>
 </main>
-<script src="play.js"></script>
+<script src="play.js?v=2"></script>
 </body>
 </html>
