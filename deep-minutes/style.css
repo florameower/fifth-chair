@@ -47,23 +47,6 @@ section{margin-top:var(--gap)}
 .note{font-size:1.08rem;color:var(--quiet)}
 .play .note{text-align:center;margin:auto}
 .actions.left{justify-content:flex-start;margin-top:1rem}
-/* the controls panel */
-#setup{width:min(94vw,44rem);max-height:94vh;overflow:auto;background:var(--night);color:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--chair);padding:1.3rem clamp(1rem,3vw,1.8rem)}
-#setup::backdrop{background:#0b070ed9}
-#setup p{margin-bottom:.5rem}
-#setup-pad{font-weight:700;overflow-wrap:anywhere}
-#setup-hint{min-height:3em;color:var(--quiet)}
-#setup table{width:100%;table-layout:fixed}
-#setup th:first-child{width:5.4em;padding-left:.5em}
-#setup th,#setup td{padding:.2em .5em .2em 0;vertical-align:middle}
-#setup tbody th{padding-left:.5em}
-#setup td button{width:100%;min-height:36px;font:400 1.05rem/1.15 var(--body);color:var(--paper);background:var(--floor);border:1px solid var(--rule);padding:.3em .6em;text-align:left;cursor:pointer}
-#setup td button:hover:enabled{border-color:var(--sun)}
-#setup td button.wait{background:var(--sun);border-color:var(--sun);color:var(--night);font-weight:700}
-#setup button:disabled{color:var(--quiet);cursor:default;opacity:.65}
-#setup tr.on th,#setup tr.key th{background:var(--chair);color:var(--night)}
-#setup .actions{justify-content:flex-start;margin:1rem 0 0}
-#setup .actions button{font-size:1rem;padding:.55em .8em}
 /* touch buttons */
 #pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad button{touch-action:none;font:700 1rem/1 var(--body);color:var(--paper);background:var(--floor);border:1px solid var(--rule);padding:0;min-height:44px}

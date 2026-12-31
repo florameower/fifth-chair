@@ -9,12 +9,9 @@ HTMLCanvasElement.prototype.getContext=function(t,o){ return getContext.call(thi
 
 $('#play').onclick=()=>{
   $('#play').disabled=true; $('#play span').textContent='Loading'; $('#screen').classList.add('live');
-  const key=(value)=>({value,value2:''});
-  const p={}; for(let i=0;i<30;i++)p[i]=key('');
-  Object.assign(p,{0:key('z'),2:key('v'),3:key('enter'),4:key('up arrow'),5:key('down arrow'),6:key('left arrow'),7:key('right arrow'),8:key('x'),10:key('q'),11:key('e')});
   Object.assign(window,{EJS_player:'#game',EJS_core:'mgba',EJS_gameUrl:'fifth-chair.zip',EJS_gameName:'fifth-chair',EJS_gameID:44170040,EJS_pathtodata:CDN,
-    EJS_startOnLoaded:true,EJS_color:'#b98a2f',EJS_backgroundColor:'#08110f',EJS_volume:.8,EJS_defaultControls:{0:p,1:{},2:{},3:{}},
-    EJS_onGameStart(){ running=true; pace(); for(const b of ['#full','#pic','#clip'])$(b).hidden=b==='#clip'&&!window.MediaRecorder; say('Running. The game saves in this browser.'); $('#game').scrollIntoView({block:'center'}); setInterval(keep,5000); }});
+    EJS_startOnLoaded:true,EJS_color:'#b98a2f',EJS_backgroundColor:'#08110f',EJS_volume:.8,EJS_defaultControls:{0:{},1:{},2:{},3:{}},EJS_Buttons:{gamepad:false},
+    EJS_onGameStart(){ EJS_emulator.controls={0:{},1:{},2:{},3:{}}; running=true; pace(); for(const b of ['#full','#pic','#clip'])$(b).hidden=b==='#clip'&&!window.MediaRecorder; say('Running. The game saves in this browser.'); $('#game').scrollIntoView({block:'center'}); setInterval(keep,5000); }});
   const s=document.createElement('script'); s.src=CDN+'loader.js';
   s.onload=()=>{ $('#play').remove(); (function hook(){ window.EJS_emulator?EJS_emulator.on('saveDatabaseLoaded',FS=>{try{restore(FS)}catch(e){}}):setTimeout(hook,10); })(); };
   s.onerror=()=>{ $('#play').disabled=false; $('#play span').textContent='Try again'; say('The emulator did not load. Check your connection, or an ad blocker, then try again. The download below works without it.'); s.remove(); };
@@ -46,7 +43,7 @@ function restore(FS){
 }
 addEventListener('pagehide',()=>{ if(running)keep(); });
 addEventListener('visibilitychange',()=>{ if(document.hidden&&running)keep(); });
-$('#full').onclick=()=>{ const g=$('#game'); (g.requestFullscreen||g.webkitRequestFullscreen||(()=>{})).call(g); };
+$('#full').onclick=()=>{ const g=$('#game'); (g.requestFullscreen||g.webkitRequestFullscreen||(()=>{})).call(g); controls.toGame(); };
 
 // Pictures and clips, enlarged without blur
 const save=(blob,name)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),9000); };
@@ -70,20 +67,15 @@ $('#clip').onclick=()=>{
   me.start(1000); b.classList.add('rec'); say('Recording, up to 60 seconds.');
 };
 
-// Standard gamepad layout to GBA buttons: 0 B, 2 Select, 3 Start, 4-7 up/down/left/right, 8 A, 10 L, 11 R
-const was={}, down=(g,i,t=.5)=>!!g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>t);
-function poll(){
-  const pads=[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected), now={};
-  for(const g of pads){
-    const x=g.axes[0]||0,y=g.axes[1]||0,on=(k,v)=>{now[k]=now[k]||v};
-    on(8,down(g,0)); on(0,down(g,1)||down(g,2));
-    on(10,down(g,4)||down(g,6,.25)); on(11,down(g,5)||down(g,7,.25)); on(2,down(g,8)); on(3,down(g,9));
-    on(4,down(g,12)||y<-.6); on(5,down(g,13)||y>.6); on(6,down(g,14)||x<-.6); on(7,down(g,15)||x>.6);
-  }
-  for(const k of [0,2,3,4,5,6,7,8,10,11]) if(!!now[k]!==!!was[k]){ was[k]=!!now[k]; if(running)try{EJS_emulator.gameManager.simulateInput(0,k,was[k]?1:0)}catch(e){} }
-  const light={walk:now[4]||now[5],turn:now[6]||now[7],side:now[10]||now[11]};
-  document.querySelectorAll('tr[data-k]').forEach(r=>r.classList.toggle('on',!!(light[r.dataset.k]??now[r.dataset.k])));
-  requestAnimationFrame(poll);
-}
-const pad=()=>{ const g=[...(navigator.getGamepads?.()||[])].find(Boolean); $('#pad').textContent=g?'Controller ready. Press a button to see it light up below.':'Plug in a controller and press any button.'; };
-addEventListener('gamepadconnected',pad); addEventListener('gamepaddisconnected',pad); poll();
+// Keyboard and controllers are in controls.js, with the Set up controls panel.
+// GBA buttons: 0 B, 2 Select, 3 Start, 4-7 up/down/left/right, 8 A, 10 L, 11 R
+const was={}, controls=gbaControls({
+  running:()=>running,
+  change(){
+    const on=k=>controls.has(k);
+    for(const k of [0,2,3,4,5,6,7,8,10,11]){ const now=!controls.open&&on(k); if(now!==!!was[k]){ was[k]=now; if(running)try{EJS_emulator.gameManager.simulateInput(0,k,now?1:0)}catch(e){} } }
+    const light={walk:on(4)||on(5),turn:on(6)||on(7),side:on(10)||on(11)};
+    document.querySelectorAll('tr[data-k]').forEach(r=>{ if(!r.closest('#setup'))r.classList.toggle('on',!!(light[r.dataset.k]??on(Number(r.dataset.k)))); });
+  },
+  named(name){ $('#pad').textContent=name?'Controller ready: '+name+'. Press a button to see it light up below.':'Plug in a controller and press any button.'; },
+});

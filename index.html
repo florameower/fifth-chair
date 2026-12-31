@@ -31,7 +31,7 @@
       <button id="play" type="button"><span>Play The Fifth Chair</span></button>
     </div>
     <p id="status" role="status">Loads 15 MB. The game saves in this browser.</p>
-    <p class="actions"><a class="get" href="fifth-chair.zip" download>Download the game (15 MB)</a> <button id="full" type="button" hidden>Full screen</button> <button id="pic" type="button" hidden>Save a picture</button> <button id="clip" type="button" hidden>Record a clip</button></p>
+    <p class="actions"><a class="get" href="fifth-chair.zip" download>Download the game (15 MB)</a> <button class="setup" type="button" hidden>Set up controls</button> <button id="full" type="button" hidden>Full screen</button> <button id="pic" type="button" hidden>Save a picture</button> <button id="clip" type="button" hidden>Record a clip</button></p>
     <p class="note">The download is a Game Boy Advance ROM. Unzip it and open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
     <p class="note">The next one is open early: <a href="deep-minutes/">play the Deep Minutes alpha</a>.</p>
   </section>
@@ -45,12 +45,13 @@
         <tbody>
           <tr data-k="walk"><th scope="row">Step forward or back</th><td>Stick or D-pad</td><td>Up and Down arrows</td></tr>
           <tr data-k="turn"><th scope="row">Turn</th><td>Stick or D-pad</td><td>Left and Right arrows</td></tr>
-          <tr data-k="side"><th scope="row">Step sideways</th><td>Bumpers or triggers</td><td>Q and E</td></tr>
-          <tr data-k="8"><th scope="row">Open, read, speak, confirm</th><td>A</td><td>X</td></tr>
-          <tr data-k="0"><th scope="row">Go back</th><td>B or X</td><td>Z</td></tr>
-          <tr data-k="3"><th scope="row">Map, items, party</th><td>Menu / Options</td><td>Enter</td></tr>
+          <tr data-k="side"><th scope="row">Step sideways</th><td>Shoulder buttons</td><td>Q and E</td></tr>
+          <tr data-k="8"><th scope="row">Open, read, speak, confirm</th><td>A, the right-hand button</td><td>X</td></tr>
+          <tr data-k="0"><th scope="row">Go back</th><td>B, the bottom button</td><td>Z</td></tr>
+          <tr data-k="3"><th scope="row">Map, items, party</th><td>Start or Menu</td><td>Enter</td></tr>
         </tbody>
       </table>
+      <p class="note">A and B sit where they do on a Game Boy Advance or a Super Nintendo pad. On an Xbox-style controller that makes its B button A, and its A button B. <b>Set up controls</b>, under the game, swaps them or changes any button or key.</p>
       <p class="note">On a phone, touch buttons appear over the game. Records windows rest the party, sell supplies and save.</p>
     </div>
     <div>
@@ -99,6 +100,7 @@
     <p class="note">All persons and firms here are fictional. Game Boy Advance is a trademark of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> with the mGBA core.</p>
   </footer>
 </main>
-<script src="play.js"></script>
+<script src="controls.js?v=1"></script>
+<script src="play.js?v=2"></script>
 </body>
 </html>
