@@ -58,7 +58,7 @@
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="deep-minutes.gba?v=12" download="deep-minutes.gba">Download the game (1.4 MB)</a>
+      <a class="get" href="deep-minutes.gba?v=14" download="deep-minutes.gba">Download the game (1 MB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>, and keep its file name the same so your save is found again.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -88,7 +88,7 @@
       <ul>
         <li>Two written chapters of the campaign, <i>Previously, on Murder, Inc.</i></li>
         <li>Rounds you put together yourself: five cases each, with invented floors, clues, disputes and a last question</li>
-        <li>Three kinds of job between cases, six careers, and five things to do on an afternoon off</li>
+        <li>Three kinds of job between cases, six careers, and racing, golf, fishing and a handheld with two games for an afternoon off</li>
         <li>Racing at three levels, with circuit and rally seasons, and room for six replays</li>
         <li>Songs composed as you play, some of them sung</li>
         <li>Saving anywhere on a floor</li>
@@ -101,7 +101,6 @@
         <li>You can't save in the middle of a dispute. Finish it, or step away first.</li>
         <li>If you switch off during a second job, it starts again from the lift.</li>
         <li>The music starts over when you come back from an activity.</li>
-        <li>The story notices single races, but not a finished season yet.</li>
         <li>The guidance center opens between the cases of a round of your own, not in the written chapters.</li>
         <li>A replay you keep may stop playing when the racing changes in a later build.</li>
         <li>In the bumper view, a car right in front can fill much of the screen.</li>
@@ -114,7 +113,7 @@
   <section id="start" aria-labelledby="s">
     <h2 id="s">Your first hour</h2>
     <ol class="path">
-      <li><b>Hire four clerks.</b> Choose New bench. A hires the four you're shown, B rolls four more. Any four will do.</li>
+      <li><b>Hire four clerks.</b> Choose New bench. B replaces the clerk under the cursor and nobody else. Left keeps their first name and Right the last, so the next B changes only the other one. A hires all four. Any four will do.</li>
       <li><b>Play Chapter 1, Service of Process.</b> It's first on the list, and it brings in everything one piece at a time.</li>
       <li><b>Read the notice by the lift.</b> Each floor has a rule of its own, and the notice is that rule in plain words. START and then Map and rules shows it again.</li>
       <li><b>Pick up both box files.</b> The count is at the upper right. They hold the clues for the question at the top of the building.</li>
@@ -148,10 +147,10 @@
         <li class="seal"><b>Notary</b> breaks SEAL</li>
       </ul>
       <p>With no seals left an opponent is VOID. It misses its next turn and takes double. Then it files new seals.</p>
-      <p>Up and Down pick a line, A does it, Left and Right change clerk. B steps away, in the first round of an ordinary dispute.</p>
+      <p>Up and Down pick a line, and the bar along the top says what it does. A does it, Left and Right change clerk. B steps away, in the first round of an ordinary dispute.</p>
       <p><b>Or lean on them.</b> Leaning ignores seals and hits hard. They hit back, and your Heat goes up. A principal beaten on paper signs a page, and the page is true. A principal you leaned on tells you something, and people will say anything.</p>
     </div>
-    <figure><img src="img/dispute.png" width="720" height="480" loading="lazy" alt="A dispute with a Binder. Its seals read NAME, then NUMBER. The menu offers Strike NAME, Double service, Lean on them and Item."></figure>
+    <figure><img src="img/dispute.png?v=14" width="720" height="480" loading="lazy" alt="A dispute with a Lapsed Permit. Its seals read DATE, then NUMBER. The cursor is on Read foot-up, and the bar along the top says: Breaks the lowest seal, whatever it is."></figure>
   </section>
 
   <section class="mode" aria-labelledby="q">
@@ -187,7 +186,6 @@
       <article><img src="img/fishing.png" width="720" height="480" loading="lazy" alt="A clerk in a hat fishing beside a flooded office district at night"><h3>Fishing</h3><p>A casts. When the float goes right under, press A, then hold it to reel. If a fish runs left, lean right. B changes the bait on the shore and twitches it in the water.</p></article>
       <article><img src="img/alibi.png" width="720" height="480" loading="lazy" alt="A clerk in a red coat stands where a guard can see them, on the wrong side of a purple carpet"><h3>Solid Alibi</h3><p>On the handheld, Pocket Docket Color. A stealth puzzle: do every job twice, first in red to be noticed, then in grey to be nobody. A does what the line at the top says, B rewinds, R hurries, START has a hint.</p></article>
       <article><img src="img/rent.png" width="720" height="480" loading="lazy" alt="Households of small tenants stacked in an unfinished building, with the rent owed on each floor"><h3>Rent Control</h3><p>Also on the handheld. Every floor pays each time somebody moves in, and a full floor is evicted, so nearly finish everything. Left and Right choose, A and B turn, Up moves them in, Down hurries.</p></article>
-      <article><img src="img/break.png" width="720" height="480" loading="lazy" alt="Pigeons falling towards a briefcase on a yellow background"><h3>Commercial Break</h3><p>A run of five-second games, each with its order on screen. You have four lives, and the sponsors are watching.</p></article>
     </div>
     <h3>Racing, taken seriously</h3>
     <dl>
@@ -224,7 +222,7 @@
     <h2 id="r">Where it's going</h2>
     <p>No dates. The Firm has been burned by dates.</p>
     <div class="road">
-      <div><h3>Done</h3><ul><li>The engine, the floor inventor and the machine that checks its work</li><li>Disputes, by paper or by muscle</li><li>Chapters one and two</li><li>Rounds of your own: five genres, five institutions, five twists</li><li>Jobs, careers and downtime</li><li>Racing with levels, seasons, replays and tracks for each planet</li><li>The guidance center</li><li>Two handheld games out of eight</li><li>The same buttons nearly everywhere</li><li>Endless songs, with words</li><li>Saving on the spot</li></ul></div>
+      <div><h3>Done</h3><ul><li>The engine, the floor inventor and the machine that checks its work</li><li>Disputes, by paper or by muscle</li><li>Chapters one and two</li><li>Rounds of your own: five genres, five institutions, five twists</li><li>Jobs, careers and downtime</li><li>Racing with levels, seasons, replays and tracks for each planet</li><li>The guidance center</li><li>Two handheld games out of eight</li><li>The same buttons nearly everywhere</li><li>Clerks hired one at a time, and a line that explains every skill and item</li><li>Endless songs, with words</li><li>Saving on the spot</li></ul></div>
       <div><h3>Being worked on</h3><ul><li>Whatever this alpha turns up</li></ul></div>
       <div><h3>Planned</h3><ul><li>Chapter three: the past, as it should have been. Costumes are provided</li><li>The rest of the campaign, eight chapters in all</li><li>Six more games for the handheld</li><li>A cockpit view for racing</li><li>Unhurried trips between places, as a passenger</li></ul></div>
       <div><h3>Ideas, not promises</h3><ul><li>Rivals who remember the last time</li><li>A star map</li><li>More genres, institutions and twists</li><li>Strange beginnings you have to work your way out of</li></ul></div>
