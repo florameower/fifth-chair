@@ -98,6 +98,7 @@ b.date,b.number,b.name,b.seal{color:var(--c)}
 .seals li::before{content:"";display:inline-block;width:.75em;height:.75em;background:var(--c);margin-right:.5em}
 .off{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:2rem 1.6rem;margin-top:1.4rem}
 .off p{margin:0}
+.off + h3{margin-top:2.4rem}
 .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem 2rem;margin-top:.6rem}
 .road>div{border-top:4px solid var(--chair)}
 footer{margin-top:var(--gap);border-top:1px solid var(--rule);padding-top:1.4rem}
