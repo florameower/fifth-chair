@@ -43,7 +43,8 @@ $('#play').onclick = () => {
     say('The player did not load. Check your connection and try again, or download the game below.');
     s.remove();
   };
-  document.body.append(s);
+  // Ask the site for the newest build first: browsers may keep an old copy for ten minutes.
+  fetch(ROM, { cache: 'no-cache' }).then(r => r.arrayBuffer()).catch(() => {}).then(() => document.body.append(s));
 };
 
 // Following the screen's refresh is smoothest, but ties game speed to it.
