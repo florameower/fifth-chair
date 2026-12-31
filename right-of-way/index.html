@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Right of Way: an early Game Boy Advance game you can play in your browser</title>
+<meta name="description" content="One folding chair, a whole planet of roads, and four ways to cross it. Walk, drive, fly or take a cab, and never leave the world. An early build for Game Boy Advance. Play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Right of Way (early build)">
+<meta property="og:description" content="Walk, drive, fly or argue your way across one planet, on a Game Boy Advance. Play the early build in your browser.">
+<meta property="og:url" content="https://florameower.github.io/fifth-chair/right-of-way/">
+<meta property="og:image" content="https://florameower.github.io/fifth-chair/right-of-way/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small red skiff lifting off from a town at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the instructions</a>
+<main>
+  <header>
+    <p class="over"><a href="../">The Fifth Chair</a></p>
+    <h1>Right of Way</h1>
+    <p class="lede">You carry a folding chair from town to town, for people who are one short. Walk it, drive it, fly it or sit beside it in a cab. It's one planet, and nobody makes you leave it to change your mind.</p>
+    <p class="alpha"><b>This is an early build.</b> It's small on purpose: one planet, one kind of errand and one opponent. Most of the game is still a plan, and the plan is further down.</p>
+  </header>
+
+  <section class="play" aria-label="Play Right of Way">
+    <div id="console" data-rom="right-of-way.gba" data-name="right-of-way" data-id="44170052" data-player="../deep-minutes/player/">
+      <div id="screen">
+        <div id="game"></div>
+        <button id="play" type="button"><span>Play Right of Way</span></button>
+      </div>
+      <div id="pad" aria-label="Touch buttons">
+        <button type="button" class="l" data-b="10">L</button>
+        <button type="button" class="r" data-b="11">R</button>
+        <div class="cross">
+          <button type="button" class="up" data-b="4" aria-label="Up">▲</button>
+          <button type="button" class="left" data-b="6" aria-label="Left">◀</button>
+          <button type="button" class="right" data-b="7" aria-label="Right">▶</button>
+          <button type="button" class="down" data-b="5" aria-label="Down">▼</button>
+        </div>
+        <div class="ab">
+          <button type="button" class="b" data-b="0">B</button>
+          <button type="button" class="a" data-b="8">A</button>
+        </div>
+        <div class="mid">
+          <button type="button" data-b="2">SELECT</button>
+          <button type="button" data-b="3">START</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Loads about 4 MB. The game saves in this browser.</p>
+    <p class="actions">
+      <button id="combo" type="button" data-live hidden>Save, or leave an activity</button>
+      <button class="setup" type="button" hidden>Set up controls</button>
+      <button id="full" type="button" data-live hidden>Full screen</button>
+      <button id="pic" type="button" data-live hidden>Save a picture</button>
+      <a class="get" href="right-of-way.gba?v=1" download="right-of-way.gba">Download the game (2.4 MB)</a>
+    </p>
+    <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>, and keep its file name the same so your save is found again.</p>
+    <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
+  </section>
+
+  <section class="keys" aria-labelledby="k">
+    <h2 id="k">Which key is which</h2>
+    <table>
+      <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">D-pad</th><td>Arrow keys</td><td>Stick or D-pad</td></tr>
+        <tr><th scope="row">A</th><td>X</td><td>Right-hand button, A on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">B</th><td>Z</td><td>Bottom button, B on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">L and R</th><td>Q and E</td><td>Shoulder buttons</td></tr>
+        <tr><th scope="row">START</th><td>Enter</td><td>Start or Menu</td></tr>
+        <tr><th scope="row">SELECT</th><td>V</td><td>Select or View</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="gp">Controllers work too. Plug one in and press any button.</span> On a phone, buttons appear under the game when you tap Play.</p>
+    <p class="note">A and B sit where they do on a real Game Boy Advance. On an Xbox-style controller that makes its B button A, and its A button B. <b>Set up controls</b> swaps them, or changes any button or key, and this browser remembers it for each controller.</p>
+    <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
+  </section>
+
+  <section class="mode" aria-labelledby="g">
+    <div>
+      <h2 id="g">Four ways across</h2>
+      <p>Take a chair at any desk and follow the arrow. The road, the truck, the weather and the auditor at the checkpoint are all in the same place at the same time, so change your mind whenever you like.</p>
+      <dl>
+        <dt>On foot</dt><dd>Up and Down walk, Left and Right turn, L and R step sideways. Hold B to run. A does whatever the top line says.</dd>
+        <dt>By truck</dt><dd>A goes, B brakes and backs up. SELECT switches between the view from behind and the bumper, R is the horn, and L gets out once you've stopped.</dd>
+        <dt>By skiff</dt><dd>A goes faster, B slower. Up climbs and Down comes down, or swap them under START. Land gently anywhere that's flat and dry, then L gets out.</dd>
+        <dt>By cab</dt><dd>You're the passenger. A changes the view, and B arrives now.</dd>
+      </dl>
+    </div>
+    <figure><img src="img/desk.png" width="720" height="480" loading="lazy" alt="A clerk in red with a folding chair on their back walks towards a parked truck in a small town"></figure>
+  </section>
+
+  <section class="mode" aria-labelledby="d">
+    <div>
+      <h2 id="d">Checkpoint ahead</h2>
+      <p>Some roads have an auditor on them. Stop and argue, drive through the barrier and pay for it in Heat, go round over the grass, or fly over the whole question.</p>
+      <p>Arguing is a proper turn-based dispute, held right there at the roadside. The auditor wears seals, listed beside the name. The first one listed has to go first, and each clerk breaks one kind. With none left, everything counts double.</p>
+      <ul class="seals">
+        <li class="date"><b>Examiner</b> breaks DATE</li>
+        <li class="number"><b>Archivist</b> breaks NUMBER</li>
+        <li class="name"><b>Courier</b> breaks NAME</li>
+        <li class="seal"><b>Notary</b> breaks SEAL</li>
+      </ul>
+    </div>
+    <figure><img src="img/dispute.png" width="720" height="480" loading="lazy" alt="Four clerks face an auditor beside a striped barrier. The caption says the NAME seal breaks and everything counts double."></figure>
+  </section>
+
+  <section aria-labelledby="f">
+    <h2 id="f">What's in town</h2>
+    <p>Every crossroads is a town. Walk up to a desk, a cab, a counter or a door and press A.</p>
+    <div class="off">
+      <article><img src="img/skiff.png" width="720" height="480" loading="lazy" alt="A red skiff lifts off between tall buildings at sunset"><h3>The sky</h3><p>The skiff climbs until the towns are specks, and it's the same ground when you come back down. Day turns to evening and night, and sometimes it rains.</p></article>
+      <article><img src="img/cab.png" width="720" height="480" loading="lazy" alt="A yellow cab on a road beside the sea"><h3>The passenger seat</h3><p>Cabs drive you there on the real roads. The terminal sells longer trips by other means, with somebody else at the wheel.</p></article>
+      <article><img src="img/race.png" width="720" height="480" loading="lazy" alt="A white car on a grey moonlit circuit, other cars ahead"><h3>The afternoon</h3><p>Depending on the town there's a racing circuit, a golf course or somewhere to fish. These open as games of their own and bring you back to the same spot.</p></article>
+      <article><img src="img/road.png" width="720" height="480" loading="lazy" alt="The back of a truck on an empty road at dusk"><h3>Your pocket and the radio</h3><p>START has a handheld with two games on it, Solid Alibi and Rent Control, and the radio's stations. The songs are composed as you drive.</p></article>
+    </div>
+  </section>
+
+  <section class="state" aria-label="What to expect from the early build">
+    <div>
+      <h2>What works</h2>
+      <ul>
+        <li>One planet with a town at every crossroads, about a kilometre apart</li>
+        <li>Walking, driving, flying and riding, with no loading between them</li>
+        <li>Carrying chairs for pay, traffic, checkpoints and disputes</li>
+        <li>Racing, golf, fishing, long trips and a handheld, each behind a door in the world</li>
+        <li>Saving out in the world: press START and choose Save, hold <b>A, B, SELECT and START</b> together, or use the button under the game. The last two take you back to the title, where A carries on</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What's rough</h2>
+      <ul>
+        <li>It has been tested in an emulator and by a robot that delivers chairs. It hasn't been on a real console.</li>
+        <li>It's smoothest on the open road. Towns make it work harder, and you can see it.</li>
+        <li>You can't go inside the buildings yet.</li>
+        <li>There's one kind of errand and one auditor to argue with.</li>
+        <li>The four-button save works in the world, not in the middle of a dispute. In a race, a round of golf or the like, it brings you back here.</li>
+        <li>Saving is still being tested, and nothing on screen says it worked. On the title, press A to carry on. START begins again and wipes your save without asking.</li>
+        <li>A later build may not open today's save.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="s">
+    <h2 id="s">Your first ten minutes</h2>
+    <ol class="path">
+      <li><b>Walk to the desk.</b> It's a few steps ahead of you. Press A and take the chair.</li>
+      <li><b>Get in the truck.</b> It's parked across the road. The chair goes in with you.</li>
+      <li><b>Follow the arrow.</b> It points at the desk that wants the chair, straight over everything in between.</li>
+      <li><b>Argue once.</b> If a checkpoint turns up, stop beside it, get out and press A.</li>
+      <li><b>Hand the chair over.</b> Then take the next one back by skiff.</li>
+      <li><b>See what the town does for fun.</b> It'll still be there. So will the chairs.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">Where it's going</h2>
+    <p>The aim is a game where every kind of play happens in one world, by one set of rules. No dates.</p>
+    <div class="road">
+      <div><h3>Done</h3><ul><li>One planet you can walk, drive and fly over</li><li>One errand, start to finish</li><li>Disputes in the world</li><li>Doors to five finished games</li></ul></div>
+      <div><h3>Next</h3><ul><li>Walking into the buildings, and finding invented floors inside</li><li>A cockpit view for the truck and the skiff</li><li>Auditors who come after you when your Heat is high</li><li>More to do in town</li></ul></div>
+      <div><h3>Planned</h3><ul><li>Other planets, and flying to them</li><li>Long trips on the real roads and skies</li><li>Magazines that tell you what's here and what's coming</li><li>Careers built from whatever you do most</li></ul></div>
+      <div><h3>Ideas, not promises</h3><ul><li>Races and golf holes laid out on the ground you just drove across</li><li>Handheld games put together from well-tested rules</li><li>Rivals after the same chair</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the centre of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>. <a href="../deep-minutes/">Deep Minutes</a>, which happens indoors, and the first game, <a href="../">The Fifth Chair</a>, are free to play too.</p>
+    <p class="note">All persons and firms here are fictional. Game Boy Advance and Super Nintendo are trademarks of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="../deep-minutes/player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="../deep-minutes/player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
+  </footer>
+</main>
+<script src="../controls.js?v=1"></script>
+<script src="play.js?v=1"></script>
+</body>
+</html>
