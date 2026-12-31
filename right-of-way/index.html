@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Right of Way: an early Game Boy Advance game you can play in your browser</title>
-<meta name="description" content="One folding chair, a whole planet of roads, and four ways to cross it. Walk, drive, fly or take a cab, and never leave the world. An early build for Game Boy Advance. Play it in your browser.">
+<meta name="description" content="One folding chair, eight planets of roads, and four ways to cross them. Walk, drive, fly or take a cab, and never leave the world. An early build for Game Boy Advance. Play it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Right of Way (early build)">
-<meta property="og:description" content="Walk, drive, fly or argue your way across one planet, on a Game Boy Advance. Play the early build in your browser.">
+<meta property="og:description" content="Walk, drive, fly or argue your way across eight planets, on a Game Boy Advance. Play the early build in your browser.">
 <meta property="og:url" content="https://florameower.github.io/fifth-chair/right-of-way/">
 <meta property="og:image" content="https://florameower.github.io/fifth-chair/right-of-way/img/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
   <header>
     <p class="over"><a href="../">The Fifth Chair</a></p>
     <h1>Right of Way</h1>
-    <p class="lede">You carry a folding chair from town to town, for people who are one short. Walk it, drive it, fly it or sit beside it in a cab. It's one planet, and nobody makes you leave it to change your mind.</p>
-    <p class="alpha"><b>This is an early build.</b> It's small on purpose: one planet, one kind of errand and one opponent. Most of the game is still a plan, and the plan is further down.</p>
+    <p class="lede">You carry a folding chair from town to town, for people who are one short. Walk it, drive it, fly it or sit beside it in a cab. There are eight planets to do it on, and nothing stops to load when you change your mind.</p>
+    <p class="alpha"><b>This is an early build.</b> It's small on purpose: eight planets, but one kind of errand and one opponent. Most of the game is still a plan, and the plan is further down.</p>
   </header>
 
   <section class="play" aria-label="Play Right of Way">
@@ -58,7 +58,7 @@
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="right-of-way.gba?v=1" download="right-of-way.gba">Download the game (2.4 MB)</a>
+      <a class="get" href="right-of-way.gba?v=2" download="right-of-way.gba">Download the game (2.4 MB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>, and keep its file name the same so your save is found again.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -89,17 +89,26 @@
       <dl>
         <dt>On foot</dt><dd>Up and Down walk, Left and Right turn, L and R step sideways. Hold B to run. A does whatever the top line says.</dd>
         <dt>By truck</dt><dd>A goes, B brakes and backs up. SELECT switches between the view from behind and the bumper, R is the horn, and L gets out once you've stopped.</dd>
-        <dt>By skiff</dt><dd>A goes faster, B slower. Up climbs and Down comes down, or swap them under START. Land gently anywhere that's flat and dry, then L gets out.</dd>
+        <dt>By skiff</dt><dd>It's red, and it's parked near where you start. From a new game, turn left until you see the yellow cab. The skiff is across the road, just left of it. A goes faster, B slower. Up climbs and Down comes down, or swap them under START. Land gently anywhere that's flat and dry, then L gets out.</dd>
         <dt>By cab</dt><dd>You're the passenger. A changes the view, and B arrives now.</dd>
       </dl>
     </div>
     <figure><img src="img/desk.png" width="720" height="480" loading="lazy" alt="A clerk in red with a folding chair on their back walks towards a parked truck in a small town"></figure>
   </section>
 
+  <section class="mode" aria-labelledby="w">
+    <div>
+      <h2 id="w">Eight planets</h2>
+      <p>Press SELECT on the title, or START and then Another planet once you're standing still. They run from temperate to desert, ice, jungle, crystal and lava. One is a moon, where the skiff climbs faster, and one is run by a residents' association.</p>
+      <p>Every planet keeps its own delivery. You, the truck, the skiff and the chair wait where you left them. Your money, your Heat and your crew travel with you.</p>
+    </div>
+    <figure><img src="img/planet.png" width="720" height="480" loading="lazy" alt="The back of a white truck on a road across purple ground, with office blocks under a violet sky"></figure>
+  </section>
+
   <section class="mode" aria-labelledby="d">
     <div>
       <h2 id="d">Checkpoint ahead</h2>
-      <p>Some roads have an auditor on them. Stop and argue, drive through the barrier and pay for it in Heat, go round over the grass, or fly over the whole question.</p>
+      <p>Some roads have an auditor on them. A red beam marks the spot from a long way off. From 300 metres the screen counts down the distance, and the line turns red when it's time to brake. Stop and argue, drive through the barrier and pay for it in Heat, go round over the grass, or fly over the whole question.</p>
       <p>Arguing is a proper turn-based dispute, held right there at the roadside. The auditor wears seals, listed beside the name. The first one listed has to go first, and each clerk breaks one kind. With none left, everything counts double.</p>
       <ul class="seals">
         <li class="date"><b>Examiner</b> breaks DATE</li>
@@ -118,7 +127,7 @@
       <article><img src="img/skiff.png" width="720" height="480" loading="lazy" alt="A red skiff lifts off between tall buildings at sunset"><h3>The sky</h3><p>The skiff climbs until the towns are specks, and it's the same ground when you come back down. Day turns to evening and night, and sometimes it rains.</p></article>
       <article><img src="img/cab.png" width="720" height="480" loading="lazy" alt="A yellow cab on a road beside the sea"><h3>The passenger seat</h3><p>Cabs drive you there on the real roads. The terminal sells longer trips by other means, with somebody else at the wheel.</p></article>
       <article><img src="img/race.png" width="720" height="480" loading="lazy" alt="A white car on a grey moonlit circuit, other cars ahead"><h3>The afternoon</h3><p>Depending on the town there's a racing circuit, a golf course or somewhere to fish. These open as games of their own and bring you back to the same spot.</p></article>
-      <article><img src="img/road.png" width="720" height="480" loading="lazy" alt="The back of a truck on an empty road at dusk"><h3>Your pocket and the radio</h3><p>START has a handheld with two games on it, Solid Alibi and Rent Control, and the radio's stations. The songs are composed as you drive.</p></article>
+      <article><img src="img/road.png" width="720" height="480" loading="lazy" alt="The back of a truck on an empty road at dusk"><h3>Your pocket and the radio</h3><p>START has a handheld with three games on it, Solid Alibi, Rent Control and Itemized, and the radio's stations. The songs are composed as you drive.</p></article>
     </div>
   </section>
 
@@ -126,11 +135,11 @@
     <div>
       <h2>What works</h2>
       <ul>
-        <li>One planet with a town at every crossroads, about a kilometre apart</li>
+        <li>Eight planets, each with its own ground, weather and sky, and a town at every crossroads</li>
         <li>Walking, driving, flying and riding, with no loading between them</li>
         <li>Carrying chairs for pay, traffic, checkpoints and disputes</li>
         <li>Racing, golf, fishing, long trips and a handheld, each behind a door in the world</li>
-        <li>Saving out in the world: press START and choose Save, hold <b>A, B, SELECT and START</b> together, or use the button under the game. The last two take you back to the title, where A carries on</li>
+        <li>Saving by itself, every quarter of a minute and at every delivery. START has a Save too, or hold <b>A, B, SELECT and START</b> together, or use the button under the game</li>
       </ul>
     </div>
     <div>
@@ -138,10 +147,10 @@
       <ul>
         <li>It has been tested in an emulator and by a robot that delivers chairs. It hasn't been on a real console.</li>
         <li>It's smoothest on the open road. Towns make it work harder, and you can see it.</li>
+        <li>Coming in to land the skiff, holding Down can tip the view up to the sky. A fix is on the way.</li>
         <li>You can't go inside the buildings yet.</li>
         <li>There's one kind of errand and one auditor to argue with.</li>
         <li>The four-button save works in the world, not in the middle of a dispute. In a race, a round of golf or the like, it brings you back here.</li>
-        <li>Saving is still being tested, and nothing on screen says it worked. On the title, press A to carry on. START begins again and wipes your save without asking.</li>
         <li>A later build may not open today's save.</li>
       </ul>
     </div>
@@ -163,9 +172,9 @@
     <h2 id="r">Where it's going</h2>
     <p>The aim is a game where every kind of play happens in one world, by one set of rules. No dates.</p>
     <div class="road">
-      <div><h3>Done</h3><ul><li>One planet you can walk, drive and fly over</li><li>One errand, start to finish</li><li>Disputes in the world</li><li>Doors to five finished games</li></ul></div>
+      <div><h3>Done</h3><ul><li>Eight planets you can walk, drive and fly over</li><li>Saving by itself</li><li>One errand, start to finish</li><li>Disputes in the world</li><li>Doors to five finished games</li></ul></div>
       <div><h3>Next</h3><ul><li>Walking into the buildings, and finding invented floors inside</li><li>A cockpit view for the truck and the skiff</li><li>Auditors who come after you when your Heat is high</li><li>More to do in town</li></ul></div>
-      <div><h3>Planned</h3><ul><li>Other planets, and flying to them</li><li>Long trips on the real roads and skies</li><li>Magazines that tell you what's here and what's coming</li><li>Careers built from whatever you do most</li></ul></div>
+      <div><h3>Planned</h3><ul><li>Flying from one planet to the next</li><li>Long trips on the real roads and skies</li><li>Magazines that tell you what's here and what's coming</li><li>Careers built from whatever you do most</li></ul></div>
       <div><h3>Ideas, not promises</h3><ul><li>Races and golf holes laid out on the ground you just drove across</li><li>Handheld games put together from well-tested rules</li><li>Rivals after the same chair</li></ul></div>
     </div>
   </section>
