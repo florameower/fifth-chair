@@ -1,0 +1,20 @@
+THE PLAYER ON THIS SITE
+
+EmulatorJS 4.2.3
+  Copyright the EmulatorJS contributors. GNU General Public License, version 3 (see LICENSE in this folder).
+  Source: https://github.com/EmulatorJS/EmulatorJS
+  loader.js, version.json and compression/ are as published. emulator.min.js is the published src/ files joined
+  in loading order and otherwise unchanged; it is readable, not minified. The netplay library is left out, so online
+  play is not available. emulator.min.css is the published emulator.css.
+
+mGBA core for EmulatorJS 4.2.3 (cores/)
+  mGBA is Copyright Jeffrey Pfau and contributors. Mozilla Public License 2.0.
+  Source: https://github.com/EmulatorJS/mgba, built with https://github.com/EmulatorJS/build
+  The core runs inside RetroArch, GNU General Public License, version 3: https://github.com/libretro/RetroArch
+  The licence texts are also inside the core files, and in the player's own menu under Context Menu.
+
+Fonts (../fonts/), SIL Open Font License 1.1, http://scripts.sil.org/OFL
+  Federo, Copyright (c) 2011, Cyreal (www.cyreal.org), with Reserved Font Name "Federo".
+  Alegreya Sans, Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+
+The game itself, deep-minutes.gba, is a separate work and is not covered by any of these licences.

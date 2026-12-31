@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Deep Minutes: a Game Boy Advance alpha you can play in your browser</title>
+<meta name="description" content="Four clerks, one chair too many, and corridors that are invented while you play. A first-person dungeon crawler for Game Boy Advance, open early as an alpha. Play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Fifth Chair: Deep Minutes (alpha)">
+<meta property="og:description" content="Corridors, disputes and cases invented while you play, on a Game Boy Advance. Play the alpha in your browser.">
+<meta property="og:url" content="https://florameower.github.io/fifth-chair/deep-minutes/">
+<meta property="og:image" content="https://florameower.github.io/fifth-chair/deep-minutes/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An empty red chair in front of a huge pale sun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the instructions</a>
+<main>
+  <header>
+    <p class="over"><a href="../">The Fifth Chair</a></p>
+    <h1>Deep Minutes</h1>
+    <p class="lede">Four clerks climb through offices that didn't exist until you pressed the button. Somebody added a fifth chair to the minutes. Find out who, on paper if you can.</p>
+    <p class="alpha"><b>This is an alpha.</b> It's playable from start to finish, it's unfinished, and your saves may not survive the next build.</p>
+  </header>
+
+  <section class="play" aria-label="Play Deep Minutes">
+    <div id="console" data-rom="deep-minutes.gba" data-name="deep-minutes" data-id="44170041" data-player="player/">
+      <div id="screen">
+        <div id="game"></div>
+        <button id="play" type="button"><span>Play Deep Minutes</span></button>
+      </div>
+      <div id="pad" aria-label="Touch buttons">
+        <button type="button" class="l" data-b="10">L</button>
+        <button type="button" class="r" data-b="11">R</button>
+        <div class="cross">
+          <button type="button" class="up" data-b="4" aria-label="Up">▲</button>
+          <button type="button" class="left" data-b="6" aria-label="Left">◀</button>
+          <button type="button" class="right" data-b="7" aria-label="Right">▶</button>
+          <button type="button" class="down" data-b="5" aria-label="Down">▼</button>
+        </div>
+        <div class="ab">
+          <button type="button" class="b" data-b="0">B</button>
+          <button type="button" class="a" data-b="8">A</button>
+        </div>
+        <div class="mid">
+          <button type="button" data-b="2">SELECT</button>
+          <button type="button" data-b="3">START</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Loads about 3 MB. The game saves in this browser.</p>
+    <p class="actions">
+      <button id="combo" type="button" data-live hidden>Save, or leave an activity</button>
+      <button id="full" type="button" data-live hidden>Full screen</button>
+      <button id="pic" type="button" data-live hidden>Save a picture</button>
+      <a class="get" href="deep-minutes.gba" download="deep-minutes.gba">Download the game (1.4 MB)</a>
+    </p>
+    <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>, and keep its file name the same so your save is found again.</p>
+    <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
+  </section>
+
+  <section class="keys" aria-labelledby="k">
+    <h2 id="k">Which key is which</h2>
+    <table>
+      <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">D-pad</th><td>Arrow keys</td><td>Stick or D-pad</td></tr>
+        <tr><th scope="row">A</th><td>X</td><td>A</td></tr>
+        <tr><th scope="row">B</th><td>Z</td><td>B or X</td></tr>
+        <tr><th scope="row">L and R</th><td>Q and E</td><td>Bumpers or triggers</td></tr>
+        <tr><th scope="row">START</th><td>Enter</td><td>Menu</td></tr>
+        <tr><th scope="row">SELECT</th><td>V</td><td>View</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="gp">Controllers work too. Plug one in and press any button.</span> On a phone, buttons appear under the game when you tap Play.</p>
+  </section>
+
+  <section class="state" aria-label="What to expect from the alpha">
+    <div>
+      <h2>What works</h2>
+      <ul>
+        <li>Two written chapters of the campaign, <i>Previously, on Murder, Inc.</i></li>
+        <li>Rounds you put together yourself: five cases each, with invented floors, clues, disputes and a last question</li>
+        <li>Three kinds of job between cases, six careers, and five things to do on an afternoon off</li>
+        <li>Songs composed as you play, some of them sung</li>
+        <li>Saving anywhere on a floor</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What's rough</h2>
+      <ul>
+        <li>It has been tested in an emulator, not on a real console.</li>
+        <li>You can't save in the middle of a dispute. Finish it, or step away first.</li>
+        <li>If you switch off during a second job, it starts again from the lift.</li>
+        <li>The music starts over when you come back from an activity.</li>
+        <li>In the bumper view, a car right in front can fill much of the screen.</li>
+        <li>Every invented floor can be finished. Whether it's fun is a matter for the committee.</li>
+        <li>A few buttons still differ. START in fishing leaves the water at once, and R in racing is a second pedal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="s">
+    <h2 id="s">Your first hour</h2>
+    <ol class="path">
+      <li><b>Hire four clerks.</b> Choose New bench. A hires the four you're shown, B rolls four more. Any four will do.</li>
+      <li><b>Play Chapter 1, Service of Process.</b> It's first on the list, and it brings in everything one piece at a time.</li>
+      <li><b>Read the notice by the lift.</b> Each floor has a rule of its own, and the notice is that rule in plain words. START and then Map and rules shows it again.</li>
+      <li><b>Pick up both box files.</b> The count is at the upper right. They hold the clues for the question at the top of the building.</li>
+      <li><b>Walk into the pale green lift.</b> Four floors, then a landing with a question and one last dispute.</li>
+      <li><b>Try Chapter 2, or make your own expansion.</b> Pick a genre, an institution and a twist, and get five cases built from them. The game guesses about an hour and a half, then corrects the guess to your pace.</li>
+    </ol>
+  </section>
+
+  <section class="mode" aria-labelledby="c">
+    <div>
+      <h2 id="c">Walking the corridors</h2>
+      <p>Up and Down walk, Left and Right turn, L and R step sideways. A pulls a lever or knocks on a wall. You open a box file, or start a dispute, by walking into it.</p>
+      <p>Grilles, plates and levers come in four kinds, <b class="date">DATE</b>, <b class="number">NUMBER</b>, <b class="name">NAME</b> and <b class="seal">SEAL</b>. One floor's grilles might open when you turn on the spot. Another's might mind who is standing in front.</p>
+      <dl>
+        <dt>B</dt><dd>Choose who stands in front</dd>
+        <dt>SELECT</dt><dd>The case file: what you've found so far</dd>
+        <dt>START</dt><dd>The map and the rule, careers, the words to the song on the radio, sound, and saving</dd>
+      </dl>
+    </div>
+    <figure><img src="img/corridor.png" width="720" height="480" loading="lazy" alt="A teal corridor with a green floor plate in front of a closed red grille. The four clerks' names run along the bottom."></figure>
+  </section>
+
+  <section class="mode" aria-labelledby="d">
+    <div>
+      <h2 id="d">Settling a dispute</h2>
+      <p>Whatever stops you wears a row of seals, shown beside its name. The first one listed has to go first, and each clerk breaks one kind.</p>
+      <ul class="seals">
+        <li class="date"><b>Examiner</b> breaks DATE</li>
+        <li class="number"><b>Archivist</b> breaks NUMBER</li>
+        <li class="name"><b>Courier</b> breaks NAME</li>
+        <li class="seal"><b>Notary</b> breaks SEAL</li>
+      </ul>
+      <p>With no seals left an opponent is VOID. It misses its next turn and takes double. Then it files new seals.</p>
+      <p>Up and Down pick a line, A does it, Left and Right change clerk. B steps away, in the first round of an ordinary dispute.</p>
+      <p><b>Or lean on them.</b> Leaning ignores seals and hits hard. They hit back, and your Heat goes up. A principal beaten on paper signs a page, and the page is true. A principal you leaned on tells you something, and people will say anything.</p>
+    </div>
+    <figure><img src="img/dispute.png" width="720" height="480" loading="lazy" alt="A dispute with a Binder. Its seals read NAME, then NUMBER. The menu offers Strike NAME, Double service, Lean on them and Item."></figure>
+  </section>
+
+  <section class="mode" aria-labelledby="q">
+    <div>
+      <h2 id="q">Who added the fifth chair?</h2>
+      <p>Four people signed the minutes, one after another. One of them added a chair. In a round you've made yourself, everybody quoted in the file tells the truth <em>except</em> whoever added it.</p>
+      <p>At the landing you name one of the four. Press B at the question to read the file again. A right answer starts the last dispute with one seal gone and your opponent a turn behind. A wrong one adds a seal. It never ends the game. It only goes in the minutes.</p>
+    </div>
+    <figure><img src="img/landing.png" width="720" height="480" loading="lazy" alt="A tall hall at sunset with four clerks along the walls and a red chair at the far end"></figure>
+  </section>
+
+  <section class="mode" aria-labelledby="b">
+    <div>
+      <h2 id="b">Between cases</h2>
+      <p>In a round of your own, the docket has time for two jobs before the next case.</p>
+      <dl>
+        <dt>Serve a runaway</dt><dd>Chase a ship and steer with the D-pad. L and R sidestep. A stamps it when the lowest seal left is showing. B leans on it, which adds Heat. START pauses, and lets you give up and post the notice for a third of the fee.</dd>
+        <dt>Carry a crate</dt><dd>Steer round the rocks with the same buttons. Every dent costs a fifth of the fee.</dd>
+        <dt>The last floor again</dt><dd>Same floor, different employer.</dd>
+      </dl>
+      <p>You can also pay to have some Heat misfiled. What you do often becomes a career, and careers come with perks.</p>
+    </div>
+    <figure><img src="img/crate.png" width="720" height="480" loading="lazy" alt="A pale crate flying between dark rocks towards a red planet, captioned: One crate. Don't bump it, and don't ask."></figure>
+  </section>
+
+  <section aria-labelledby="f">
+    <h2 id="f">An afternoon off</h2>
+    <p>Downtime is on the first menu and on the docket. It isn't billable. The first outing between cases takes a little off your Heat. Hold <b>A, B, SELECT and START</b> together to come back, or use the button under the game.</p>
+    <div class="off">
+      <article><img src="img/race.png" width="720" height="480" loading="lazy" alt="A white car on a grey moonlit circuit, other cars ahead"><h3>Racing</h3><p>A drives, B brakes, L is the handbrake. SELECT switches between the view from behind and the bumper, START pauses. On Easy, the line on the road is green for go, gold for lift, red for brake.</p></article>
+      <article><img src="img/golf.png" width="720" height="480" loading="lazy" alt="A golfer on a moon with sixteen percent gravity, lining up a drive"><h3>Golf</h3><p>Left and Right aim, Up and Down set how far. A starts the swing, stops the power, then stops the strike. B looks at where it lands. Hold R with a direction to change club or bend the shot.</p></article>
+      <article><img src="img/fishing.png" width="720" height="480" loading="lazy" alt="A clerk in a hat fishing beside a flooded office district at night"><h3>Fishing</h3><p>A casts. When the float goes right under, press A, then hold it to reel. If a fish runs left, lean right. B changes the bait on the shore and twitches it in the water.</p></article>
+      <article><img src="img/alibi.png" width="720" height="480" loading="lazy" alt="A clerk in a red coat stands where a guard can see them, on the wrong side of a purple carpet"><h3>Solid Alibi</h3><p>On the handheld, Pocket Docket Color. A stealth puzzle: do every job twice, first in red to be noticed, then in grey to be nobody. A does what the line at the top says, B rewinds, R hurries, START has a hint.</p></article>
+      <article><img src="img/rent.png" width="720" height="480" loading="lazy" alt="Households of small tenants stacked in an unfinished building, with the rent owed on each floor"><h3>Rent Control</h3><p>Also on the handheld. Every floor pays each time somebody moves in, and a full floor is evicted, so nearly finish everything. Left and Right choose, A and B turn, Up moves them in, Down hurries.</p></article>
+      <article><img src="img/break.png" width="720" height="480" loading="lazy" alt="Pigeons falling towards a briefcase on a yellow background"><h3>Commercial Break</h3><p>A run of five-second games, each with its order on screen. You have four lives, and the sponsors are watching.</p></article>
+    </div>
+  </section>
+
+  <section class="mode" aria-labelledby="v">
+    <div>
+      <h2 id="v">Saving</h2>
+      <p>The game saves at every lift. On a floor, in flight or at the docket, hold <b>A, B, SELECT and START</b> together to save and see how it's going. Continue on the title puts you back on the same spot of the floor. A job in flight goes back on the docket.</p>
+      <p>On this page, saves stay in this browser, on this device. Clearing the site's data clears them. A new build may not open an old save, and choosing New bench writes over the one you have.</p>
+    </div>
+    <figure><img src="img/saved.png" width="720" height="480" loading="lazy" alt="The save summary: chapter, floor, files found, grade, standing, Heat and money"></figure>
+  </section>
+
+  <section aria-labelledby="t">
+    <h2 id="t">Advice from people who have been HELD</h2>
+    <ul class="tips">
+      <li>Match the first seal every time. The wrong clerk does half the damage.</li>
+      <li>Save your heaviest strike for when it says VOID.</li>
+      <li>A house rule is announced as each dispute begins. Some help you. Read it before you hit anything.</li>
+      <li>When something draws itself up, the next blow lands on everybody. Window closed or Hold still halves it.</li>
+      <li>Buy better tools and coats at the records window before you buy sandwiches.</li>
+      <li>Losing is survivable. In a corridor you're revived at the lift with half your standing and three quarters of your money. A last dispute gets easier each time you go back to it.</li>
+      <li>Stuck on a floor? Read the notice again, then turn on the spot, change who's in front, or knock on a wall. Every floor was solved by a machine before you were let in.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">Where it's going</h2>
+    <p>No dates. The Firm has been burned by dates.</p>
+    <div class="road">
+      <div><h3>Done</h3><ul><li>The engine, the floor inventor and the machine that checks its work</li><li>Disputes, by paper or by muscle</li><li>Chapters one and two</li><li>Rounds of your own: five genres, five institutions, five twists</li><li>Jobs, careers and downtime</li><li>Two handheld games out of eight</li><li>The same buttons nearly everywhere</li><li>Endless songs, with words</li><li>Saving on the spot</li></ul></div>
+      <div><h3>Being worked on</h3><ul><li>Racing with seasons, difficulty settings and replays</li><li>Whatever this alpha turns up</li></ul></div>
+      <div><h3>Planned</h3><ul><li>Chapter three: the past, as it should have been. Costumes are provided</li><li>The rest of the campaign, eight chapters in all</li><li>Six more games for the handheld</li><li>Unhurried trips between places, as a passenger</li></ul></div>
+      <div><h3>Ideas, not promises</h3><ul><li>Rivals who remember the last time</li><li>A star map</li><li>More genres, institutions and twists</li><li>Strange beginnings you have to work your way out of</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the centre of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>. The first game, <a href="../">The Fifth Chair</a>, is free to play.</p>
+    <p class="note">All persons and firms here are fictional. Game Boy Advance is a trademark of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
+  </footer>
+</main>
+<script src="play.js"></script>
+</body>
+</html>
