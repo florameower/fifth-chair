@@ -3,7 +3,7 @@
 #include "maps.h"
 #include "lvoff.h"
 #include "tables.h"
-extern int gfx,gfy; extern int cut;
+extern int gfx,gfy; extern int cut,top;
 typedef struct{ u32 magic; char who[10]; u8 fl,x,y,d; u16 money; u8 inv[3]; u8 lv; u16 xp; s16 hp[4],mp[4]; u8 tool[4],coat[4]; u8 open[5][32],seen[5][32]; u8 key,air,clk,meter,boss,guard,snd,won; u32 steps,fights; }Save;
 Save S; static int ox,oy; int bots;
 #define BIT(a,i) ((a)[(i)>>3]>>((i)&7)&1)
@@ -43,7 +43,7 @@ static void hudone(int h){ int on=act==h,dim=S.hp[h]<=0||done[h]; u32 key=1|on<<
   bar(x+32,144,25,5,S.hp[h],mhp(h),S.hp[h]*4<mhp(h)?246:249); bar(x+32,152,25,4,S.mp[h],mmp(h),250); both=o; }
 static void hud(void){ for(int h=0;h<4;h++)hudone(h); }
 static void overlay(void){ // clock and compass
-  if(cut<30)return;
+  if(cut<30||top)return;
   int cx=219,cy=18; objaff(cx,cy,HANDT,2>>0,1,(S.meter*65536)/48,256); obj(cx-16,cy-16,CLOCKT,0,2,1,0); static const char*const n[4]={"E","S","W","N"}; htext(cx-3,36,n[S.d],1); if(S.key)obj(6,6,KEYT,0,1,5,0); if(S.fl==3)htext(6,24,S.air?"ON AIR":"OFF AIR",S.air?7:6); }
 static void moving(int a){ eye(ox,oy,a); u32 c0=cyc(); render(backpage()); objs(); for(int i=0;i<nsp;i++)sprmove(backpage(),sp+i); c0=cyc()-c0; if(c0>g_dbg[7])g_dbg[7]=c0; g_dbg[8]++; if(c0>540000)g_dbg[0]++; overlay(); flip(); endframe(2); }
 static int stale; 
@@ -58,6 +58,9 @@ static void idle(void){ // standing still: the view is a finished picture; only 
 static char buf[640];
 static void wrap(const char*s,int w){ char*o=buf; const char*p=s; int x=0; while(*p){ const char*q=p; int n=0; while(*q&&*q!=' '){n+=d_fontw[*q-32];q++;} if(x&&x+n>w){ if(o>buf&&o[-1]==' ')o--; *o++='\n'; x=0; } while(p<q)*o++=*p++; x+=n; if(*p==' '){*o++=' ';p++;x+=d_fontw[0];} } *o=0; }
 static void box(int y,int h){ int o=both; both=1; rect(0,y,240,1,243); rect(0,y+1,240,1,240); rect(0,y+2,240,h-3,244); rect(0,y+h-1,240,1,240); both=o; cut=y; }
+#define TOPH 19
+static void topbar(const char*s){ // what the cursor rests on, described along the top edge; 0 puts the picture back
+  if(!s){ if(top){top=0;stale=2;} return; } int o=both; both=1; rect(0,0,240,TOPH-2,244); rect(0,TOPH-2,240,1,240); rect(0,TOPH-1,240,1,243); text(6,2,s,241); both=o; top=TOPH; }
 static void portrait(int h){ const Thing*t=&things[T_SANTOS+h]; int o=both; for(int k=0;k<2;k++){ const u8*s=d_things+t->off+56*4; u16*p=(u16*)(VRAM+((page^k)?0xA000:0)+80*240+2); for(int j=0;j<48;j++){ for(int i=0;i<28;i++){ int a=s[i*2],b=s[i*2+1]; p[i]=(a?a:245)|(b?b:245)<<8; } s+=56;p+=120; } } both=o; }
 static void say1(const char*s){
   char w=s[0]; int h=w>='0'&&w<='3'?w-'0':-1; int x=8; wrap(s+2,h>=0?172:222); if(h>=0)x=62; const char*p=buf; 
@@ -75,13 +78,13 @@ static void say1(const char*s){
 static void endsay(void){ cut=128; stale=2; }
 static void say(const char*s){ say1(s); endsay(); }
 static void sayn(const char*const*s,int n){ for(int i=0;i<n&&s[i];i++)say1(s[i]); endsay(); }
-// a list to choose from; returns index or -1
-static int pick(int x,int y,int w,const char*const*it,int n,int cur,int kind){
+// a list to choose from; returns index or -1. d: what the top bar says of each line (0 for nothing); whoever calls clears the bar
+static int pick(int x,int y,int w,const char*const*it,int n,int cur,int kind,const char*const*d){
 #ifdef BOT
   { int r=bot_pick(kind,n); for(int i=0;i<4;i++){bf0();idle();} return r; }
 #endif
   int o=both; both=1; if(cur>=n)cur=0; 
-  for(;;){ for(int i=0;i<n;i++){ rect(x,y+i*14,w,14,i==cur?243:244); text(x+4,y+i*14,it[i],i==cur?240:241); } int c0=cur; both=0;
+  for(;;){ for(int i=0;i<n;i++){ rect(x,y+i*14,w,14,i==cur?243:244); text(x+4,y+i*14,it[i],i==cur?240:241); } int c0=cur; both=0; if(d)topbar(d[cur]);
     while(cur==c0){ bf0(); if(kpress&KU)cur=(cur+n-1)%n; if(kpress&KD)cur=(cur+1)%n; if(kpress&KA){sfx(S_OK);both=o;endframe(1);return cur;} if(kpress&KB){both=o;endframe(1);return -1;} idle(); if(n==1)break; } both=1; if(cur!=c0)sfx(S_BLIP); } }
 static int member(int kind){ // choose a member on the strip
   int h=0;
@@ -100,11 +103,11 @@ static void drawmap(int x0,int y0){ int o=both; both=1; rect(x0-3,y0-3,118,118,2
   int x=x0+S.x*7,y=y0+S.y*7; rect(x+1,y+1,4,4,246); rect(x+2+DX[S.d]*2,y+2+DY[S.d]*2,2,2,240); both=o; }
 static void stats(int h){ char b[80]; int o=both; both=1; rect(126,4,112,122,243); rect(127,5,110,120,244); text(132,6,hname[h],243); text(132,19,hrole[h],242); b[0]=0;cat(b,"Grade ");catn(b,S.lv);text(132,34,b,241); b[0]=0;cat(b,"Standing ");catn(b,S.hp[h]>0?S.hp[h]:0);cat(b,"/");catn(b,mhp(h));text(132,47,b,241); b[0]=0;cat(b,"Ink ");catn(b,S.mp[h]);cat(b,"/");catn(b,mmp(h));text(132,60,b,241); b[0]=0;cat(b,"Strike ");catn(b,atk(h));cat(b,"  Guard ");catn(b,def(h));text(132,73,b,241); text(132,90,tool[h][S.tool[h]],255); text(132,103,coat[h][S.coat[h]],255); both=o; }
 static int skillheal(void){ // retrieve and friends, outside a fight
-  static const char*const n[3]={"Retrieve","Refile","Reprint"}; static const u8 id[3]={0,2,3}; box(82,46); int k=0; while(k<3&&skl[1][id[k]].lv<=S.lv)k++; int i=pick(4,84,100,n,k,0,20); if(i<0)return 0; const Skill*s=&skl[1][id[i]]; if(S.hp[1]<=0||S.mp[1]<s->cost){sfx(S_NO);return 0;} int h=i==2?0:member(21); if(h<0)return 0; if(i==0){ if(S.hp[h]<=0||S.hp[h]>=mhp(h)){sfx(S_NO);return 0;} heal(h,26+S.lv*5); } else if(i==1){ if(S.hp[h]>0){sfx(S_NO);return 0;} S.hp[h]=mhp(h)*2/5; } else for(int q=0;q<4;q++)heal(q,22+S.lv*4); S.mp[1]-=s->cost; sfx(S_HEAL); return 1; }
+  static const char*const n[3]={"Retrieve","Refile","Reprint"}; static const u8 id[3]={0,2,3}; box(82,46); int k=0; while(k<3&&skl[1][id[k]].lv<=S.lv)k++; const char*d[3]; for(int j=0;j<3;j++)d[j]=skl[1][id[j]].d; int i=pick(4,84,100,n,k,0,20,d); if(i<0)return 0; const Skill*s=&skl[1][id[i]]; if(S.hp[1]<=0||S.mp[1]<s->cost){sfx(S_NO);return 0;} int h=i==2?0:member(21); if(h<0)return 0; if(i==0){ if(S.hp[h]<=0||S.hp[h]>=mhp(h)){sfx(S_NO);return 0;} heal(h,26+S.lv*5); } else if(i==1){ if(S.hp[h]>0){sfx(S_NO);return 0;} S.hp[h]=mhp(h)*2/5; } else for(int q=0;q<4;q++)heal(q,22+S.lv*4); S.mp[1]-=s->cost; sfx(S_HEAL); return 1; }
 static void menu(void){ sfx(S_PAPER); int cur=0; 
-  for(;;){ settle(); shade(); static const char*const it[5]={"Use an item","Welleson's files","The party","",
-"Close"}; const char*l[5]; for(int i=0;i<5;i++)l[i]=it[i]; l[3]=S.snd?"Music: off":"Music: on"; cut=128; idle();bf0();idle();bf0(); cut=0; drawmap(6,8); both=1; char b[40]; text(128,4,fname[S.fl],243); b[0]=0; cat(b,"$");catn(b,S.money);cat(b,"   Grade ");catn(b,S.lv); text(128,17,b,241); rect(126,36,110,72,243); int i=pick(127,37,108,l,5,cur,-1); if(i<0||i==4)break; cur=i;
-    if(i==0){ char n[3][24]; const char*q[3]; for(int k=0;k<3;k++){itemlabel(n[k],k);q[k]=n[k];} rect(127,79,108,28,244); int k=pick(127,37,108,q,3,0,-1); if(k>=0){ both=1; rect(126,110,112,16,244); text(128,110,idesc[k],241); both=0; int h=member(-1); if(h>=0){ if(!useitem(k,h))sfx(S_NO); hud(); } } }
+  for(;;){ top=0; settle(); shade(); static const char*const it[5]={"Use an item","Welleson's files","The party","",
+"Close"}; const char*l[5]; for(int i=0;i<5;i++)l[i]=it[i]; l[3]=S.snd?"Music: off":"Music: on"; cut=128; idle();bf0();idle();bf0(); cut=0; drawmap(6,8); both=1; char b[40]; text(128,4,fname[S.fl],243); b[0]=0; cat(b,"$");catn(b,S.money);cat(b,"   Grade ");catn(b,S.lv); text(128,20,b,241); rect(126,36,110,72,243); int i=pick(127,37,108,l,5,cur,-1,0); if(i<0||i==4)break; cur=i;
+    if(i==0){ char n[3][24]; const char*q[3]; for(int k=0;k<3;k++){itemlabel(n[k],k);q[k]=n[k];} rect(127,79,108,28,244); int k=pick(127,37,108,q,3,0,-1,idesc); if(k>=0){ int h=member(-1); if(h>=0){ if(!useitem(k,h))sfx(S_NO); hud(); } } }
     else if(i==1){ skillheal(); hud(); } else if(i==2){ int h=0,p=-1; for(;;){ bf0(); if(kpress&(KR|KA))h=(h+1)&3,sfx(S_BLIP); if(kpress&KL)h=(h+3)&3,sfx(S_BLIP); if(kpress&KB)break; if(h!=p)stats(p=h); obj(214,8,SEALT+h*4,0,1,1+h,0); endframe(1); } }
     else { S.snd^=1; au.mtar=S.snd?0:190; } }
   both=0; cut=128; settle(); }
@@ -120,8 +123,8 @@ static void place(void){ ox=S.x*4096+2048; oy=S.y*4096+2048; }
 static void enterfloor(int card){ loadlv(S.fl); place(); music(S.fl+1); if(card){ static char b[40]; static const char*const no[5]={"First, the bottom","Second","Third","Fourth","Last, the top"}; both=1; rect(0,0,240,160,240); pal(); text(120-textw(no[S.fl])/2,58,no[S.fl],242); text(120-textw(fname[S.fl])/2,74,fname[S.fl],243); both=0; fade(0); for(int i=0;i<100;i++){ bf0(); if(kpress&KA)break; endframe(1);} fade(1); }
   pal(); both=1; rect(0,128,240,32,240); both=0; act=-1; for(int i=0;i<4;i++)done[i]=hkey[i]=0; hud(); cut=128; seen(); settle(); bf0(); idle(); bf0(); idle(); fade(0); }
 static void window(void){ static u8 talk; sfx(S_KNOCK); { say(pell[S.fl][talk&1]); talk++; } int c=0; 
-  for(;;){ char h[40]; h[0]=0; cat(h,"$");catn(h,S.money); box(56,72); both=1; text(150,60,h,243); text(150,76,"Records window",242); both=0; static const char*const it[5]={"Rest and sign (save)","Coffee   $20","Sandwich   $30","Reinstatement   $60","Leave"}; int i=pick(2,58,140,it,5,c,10); if(i<0||i==4)break; c=i; if(i==0){ rest(); hud(); sfx(S_STAMP); save(); say1("P:Rested, signed, dated. If you come back HELD, it'll be to here."); } else if(S.money>=icost[i-1]&&S.inv[i-1]<9){ S.money-=icost[i-1]; S.inv[i-1]++; sfx(S_CHIME); } else sfx(S_NO); }
-  endsay(); settle(); }
+  for(;;){ char h[40]; h[0]=0; cat(h,"$");catn(h,S.money); box(56,72); both=1; text(150,60,h,243); text(150,76,"Records window",242); both=0; static const char*const it[5]={"Rest and sign (save)","Coffee   $20","Sandwich   $30","Reinstatement   $60","Leave"}; const char*const d[5]={0,idesc[0],idesc[1],idesc[2],0}; int i=pick(2,58,140,it,5,c,10,d); if(i<0||i==4)break; c=i; if(i==0){ rest(); hud(); sfx(S_STAMP); save(); say1("P:Rested, signed, dated. If you come back HELD, it'll be to here."); } else if(S.money>=icost[i-1]&&S.inv[i-1]<9){ S.money-=icost[i-1]; S.inv[i-1]++; sfx(S_CHIME); } else sfx(S_NO); }
+  topbar(0); endsay(); settle(); }
 static void held(void){ g_dbg[14]++; fade(1); rest(); for(int h=0;h<4;h++)S.hp[h]=mhp(h)*2/3; S.money-=S.money*15/100; u8 b=S.boss,a=S.air,k=S.key,c=S.clk,g=S.guard; startfloor(S.fl); S.boss=b;S.air=a;S.key=k;S.clk=c;S.guard=g; enterfloor(0); say("P:You were HELD. Nobody's hurt. Nobody is ever hurt, there's a form about it. I've released you. The handling fee is fifteen percent."); }
 static int fightboss(int id){ int r=fight(id,0,0); if(r==0){held();return 0;} loadlv(S.fl); pal(); music(S.fl+1); settle(); hud(); return 1; }
 static void ending(void); 

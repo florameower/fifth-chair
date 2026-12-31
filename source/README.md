@@ -26,6 +26,7 @@ Every opponent carries a stack of seals. Break them from the lowest one up.
 
 - The right seal hits harder and removes it. The wrong one barely scratches.
 - With no seals left, an opponent is VOID. It loses its next turn and takes double harm, then it is refiled with fresh seals.
+- Rest the cursor on a skill or an item, and the top of the screen says what it does.
 - When a boss draws back (a red "!"), Void it or bring down Feld's Window Closed before its next turn.
 - The clock at the top right is the encounter clock. When it comes round to twelve, something finds you.
 - Records windows rest the party, sell supplies and save the game. The game also saves on arriving at each floor after the first.

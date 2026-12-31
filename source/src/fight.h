@@ -11,18 +11,18 @@ static void bdraw(void){ nsp=0; int f=vbl/7,sx=shake?((vbl>>1&1)?shake:-shake):0
   for(int k=0;k<6;k++)if(pop[k].t){ char b[8]; int n=hnum(b,pop[k].v); int r=26-pop[k].t; htext(pop[k].x-n*4,pop[k].y-(r<8?r*2:16),b,pop[k].p); pop[k].t--; }
   if(bt){ objaff(bx_,by_,BURST,2,5,bt*2000,(12-bt)*30+100); bt--; }
   if(vst){ int s=vst>22?256+(vst-22)*70:256; objaff(en[vsi].cx,en[vsi].base-en[vsi].h/2,VOIDT,3,8,-2600,s); vst--; }
-  for(int i=0;i<ne;i++){ En*e=en+i; if(e->hp<=0)continue; int x=e->cx+e->w/2-9; if(x>222)x=222; for(int j=0;j<e->ns;j++)obj(x+(j?0:(vbl>>4&1)),(cut<109?cut+3:e->base)-17-j*15,SEALT+e->seal[j]*4,0,1,1+e->seal[j],0); if(e->vd&&!(vst&&vsi==i))objaff(e->cx,e->base-e->h/2,VOIDT,3,8,-2600,200); if(e->charge&&(vbl>>3&1))htext(e->cx-3,e->base-e->h-6<2?2:e->base-e->h-6,"!",7); if(tcur==i)obj(e->cx-e->w/2-12+((vbl>>3)&3),e->base-e->h/2-8,CURT,0,1,5,0); }
+  for(int i=0;i<ne;i++){ En*e=en+i; if(e->hp<=0)continue; int x=e->cx+e->w/2-9; if(x>222)x=222; for(int j=0;j<e->ns;j++)obj(x+(j?0:(vbl>>4&1)),(cut<109?cut+3:e->base)-17-j*15,SEALT+e->seal[j]*4,0,1,1+e->seal[j],0); if(e->vd&&!(vst&&vsi==i))objaff(e->cx,e->base-e->h/2,VOIDT,3,8,-2600,200); if(e->charge&&(vbl>>3&1))htext(e->cx-3,e->base-e->h-6<top+2?top+2:e->base-e->h-6,"!",7); if(tcur==i)obj(e->cx-e->w/2-12+((vbl>>3)&3),e->base-e->h/2-8,CURT,0,1,5,0); }
   for(int h=0;h<4;h++)if(S.hp[h]>0)obj(h*60+17,144,SEALT+h*4,0,1,1+h,0);
   endframe(2); }
 static void wait(int n){ while(n-->0){ bf0(); if(kpress&KA)n-=8; bdraw(); } }
 static void strip(const char*s,int c){ if(cut!=109)stale=2; box(109,19); both=1; text(6,112,s,c); both=0; }
 static void msg(const char*s){ strip(s,241); wait(24); }
 static void msg3(const char*a,const char*b,const char*c){ char t[90]; t[0]=0; cat(t,a);cat(t,b);cat(t,c); msg(t); }
-static int grid(int x,int y,int cols,int cw,const char*const*it,int n,int cur,int kind){ // -1 back, -2/-3 other member
+static int grid(int x,int y,int cols,int cw,const char*const*it,int n,int cur,int kind,const char*const*d){ // -1 back, -2/-3 other member; d: what the top bar says of each
 #ifdef BOT
   { int r=bot_pick(kind,n); for(int i=0;i<3;i++){bf0();bdraw();} return r; }
 #endif
-  for(;;){ both=1; for(int i=0;i<n;i++){ int X=x+i%cols*cw,Y=y+i/cols*15; rect(X,Y,cw-2,14,i==cur?243:244); text(X+3,Y,it[i],i==cur?240:241); } both=0; int c=cur; while(c==cur){ bf0(); if(kpress&KL)cur=(cur+n-1)%n; if(kpress&KR)cur=(cur+1)%n; if(kpress&KU){ if(cols==5)return -2; cur=(cur+n-cols)%n; } if(kpress&KD){ if(cols==5)return -3; cur=(cur+cols)%n; } if(kpress&KA){sfx(S_OK);return cur;} if(kpress&KB)return -1; bdraw(); } sfx(S_BLIP); } }
+  for(;;){ both=1; for(int i=0;i<n;i++){ int X=x+i%cols*cw,Y=y+i/cols*15; rect(X,Y,cw-2,14,i==cur?243:244); text(X+3,Y,it[i],i==cur?240:241); } both=0; if(d)topbar(d[cur]); int c=cur; while(c==cur){ bf0(); if(kpress&KL)cur=(cur+n-1)%n; if(kpress&KR)cur=(cur+1)%n; if(kpress&KU){ if(cols==5)return -2; cur=(cur+n-cols)%n; } if(kpress&KD){ if(cols==5)return -3; cur=(cur+cols)%n; } if(kpress&KA){topbar(0);sfx(S_OK);return cur;} if(kpress&KB){topbar(0);return -1;} bdraw(); } sfx(S_BLIP); } }
 static void foebar(int i){ box(109,19); both=1; int x=text(6,112,foe[en[i].id].n,241)+8; rect(x,115,62,8,240); int w=en[i].hp*60/en[i].mhp; rect(x+1,116,w<1?1:w,6,246); both=0; }
 static int target(void){ int i=0; while(en[i].hp<=0)i++; if(alive()==1)return i;
 #ifdef BOT
@@ -44,7 +44,7 @@ static void foeturn(int i){ En*e=en+i; const Foe*F=&foe[e->id]; if(e->hp<=0||!up
   if(sp==X_RESEAL&&r<45){ for(int j=0;j<ne;j++)if(en[j].hp>0&&!en[j].vd&&en[j].ns<4){ for(int q=en[j].ns;q>0;q--)en[j].seal[q]=en[j].seal[q-1]; en[j].seal[0]=3; en[j].ns++; sfx(S_STAMP); msg3(F->n," adds a seal to ",foe[en[j].id].n); return; } }
   e->lunge=10; if(sp==X_TWICE&&r<50){ msg3(F->n," serves two at once.",""); hurtm(anyone(),a*3/4); if(up())hurtm(anyone(),a*3/4); return; }
   { int h=anyone(); static const char*const v[3]={" files against "," objects to "," leans on "}; msg3(F->n,v[rn(3)],hname[h]); hurtm(h,a); } }
-static int skill(int h){ const char*n[4]; char lab[4][28]; int k=0; while(k<4&&skl[h][k].lv<=S.lv){ lab[k][0]=0; cat(lab[k],skl[h][k].n); cat(lab[k]," "); if(skl[h][k].cost)catn(lab[k],skl[h][k].cost); n[k]=lab[k]; k++; } box(94,34); int i=grid(3,96,2,118,n,k,0,13); if(i<0)return 0; const Skill*s=&skl[h][i]; if(S.mp[h]<s->cost||(h==3&&i==2&&coffee)){ sfx(S_NO); msg(S.mp[h]<s->cost?"Not enough ink.":"The pot is empty."); return 0; }
+static int skill(int h){ const char*n[4],*d[4]; char lab[4][28]; int k=0; while(k<4&&skl[h][k].lv<=S.lv){ lab[k][0]=0; cat(lab[k],skl[h][k].n); cat(lab[k]," "); if(skl[h][k].cost)catn(lab[k],skl[h][k].cost); n[k]=lab[k]; d[k]=skl[h][k].d; k++; } box(94,34); int i=grid(3,96,2,118,n,k,0,13,d); if(i<0)return 0; const Skill*s=&skl[h][i]; if(S.mp[h]<s->cost||(h==3&&i==2&&coffee)){ sfx(S_NO); msg(S.mp[h]<s->cost?"Not enough ink.":"The pot is empty."); return 0; }
   strip(s->d,247); int t=0; if(s->tgt==0){ t=target(); if(t<0)return 0; } if(s->tgt==1){ t=member(h==1?(i==2?15:14):16); if(t<0)return 0; if(i==0&&h==1&&S.hp[t]<=0||h==1&&i==2&&S.hp[t]>0){sfx(S_NO);return 0;} }
   S.mp[h]-=s->cost; hud(); strip(s->n,243); En*e=en+t;
   switch(h*4+i){ case 0:strike(h,t,0,120,1);break; case 1:e->skip=1;e->charge=0;sfx(S_TICK);strike(h,t,0,60,0);break; case 2:for(int j=0;j<ne;j++)strike(h,j,0,100,0);break; case 3:strike(h,t,0,130,1);while(e->ns&&e->hp>0)breakseal(t);break;
@@ -70,9 +70,9 @@ static int fight(int a,int b,int c){ // 1 won, 2 left, 0 held
 #ifdef BOT
       h=bot_pick(17,4);
 #endif
-      while(done[h])h=(h+1)&3; act=h; hud(); static const char*const it[5]={"Strike","Skill","Item","Guard","Leave"}; if(cut!=109)stale=2; box(109,19); obj(0,0,0,0,0,0,0); int q=grid(3,111,5,47,it,5,cmd[h],18); if(q==-2){do h=(h+3)&3;while(done[h]);sfx(S_BLIP);continue;} if(q==-3||q==-1){do h=(h+1)&3;while(done[h]);sfx(S_BLIP);continue;} cmd[h]=q; int ok=0;
+      while(done[h])h=(h+1)&3; act=h; hud(); static const char*const it[5]={"Strike","Skill","Item","Guard","Leave"}; if(cut!=109)stale=2; box(109,19); obj(0,0,0,0,0,0,0); int q=grid(3,111,5,47,it,5,cmd[h],18,0); if(q==-2){do h=(h+3)&3;while(done[h]);sfx(S_BLIP);continue;} if(q==-3||q==-1){do h=(h+1)&3;while(done[h]);sfx(S_BLIP);continue;} cmd[h]=q; int ok=0;
       if(q==0){ int t=target(); if(t>=0){ strip(hname[h],243); strike(h,t,h,100,0); ok=1; } } else if(q==1)ok=skill(h);
-      else if(q==2){ char n[3][24]; const char*l[3]; for(int k=0;k<3;k++){itemlabel(n[k],k);l[k]=n[k];} box(94,34); int k=grid(3,96,2,118,l,3,0,19); if(k>=0){ strip(idesc[k],247); int m=member(22+k); if(m>=0){ ok=useitem(k,m); if(!ok)sfx(S_NO); hud(); if(ok)wait(10); } } }
+      else if(q==2){ char n[3][24]; const char*l[3]; for(int k=0;k<3;k++){itemlabel(n[k],k);l[k]=n[k];} box(94,34); int k=grid(3,96,2,118,l,3,0,19,idesc); if(k>=0){ strip(idesc[k],247); int m=member(22+k); if(m>=0){ ok=useitem(k,m); if(!ok)sfx(S_NO); hud(); if(ok)wait(10); } } }
       else if(q==3){ grd[h]=1; ok=1; sfx(S_LOCK); } else { if(boss){ sfx(S_NO); msg("There is no form for that."); } else { ok=1; if(rn(100)<65){ sfx(S_PAPER); msg("You leave, politely, and quickly."); res=2; } else { msg("It has your name now. No leaving."); for(int z=0;z<4;z++)done[z]=1; } } }
       if(ok)done[h]=1; act=-1; if(cut!=109){stale=2;} }
     if(res>=0)break; if(!alive()){ res=1; break; } act=-1; hud(); for(int i=0;i<ne;i++){ foeturn(i); if(!up()){res=0;break;} } }

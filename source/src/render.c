@@ -1,6 +1,6 @@
 // The archive, in the console's 32KB of fast RAM: ray-cast walls, textured floors and ceilings, live reflections, billboards, audio.
 #include "gba.h"
-int cut=128; Lev L; u8 cell[256]; int lift,vx,vy,va; EWRAM u8 still[240*128]; u16 zb[240]; Spr sp[16]; int nsp;
+int cut=128,top; Lev L; u8 cell[256]; int lift,vx,vy,va; EWRAM u8 still[240*128]; u16 zb[240]; Spr sp[16]; int nsp;
 #define FOC 143
 static u8 tbuf[72] __attribute__((aligned(4))); 
 typedef struct{ int t,dv; const u8*tex; u8 hh,m,r3,_; }Col; static Col col[120],dr[120]; static int ddx[120],ddy[120]; static u8 isdoor[120],cov[120],rr3[120];
@@ -80,7 +80,7 @@ IWRAM_CODE void sprmove(u8*pg,const Spr*s){ // while walking: double-wide pixels
 static u32 line[60];
 IWRAM_CODE void compose(u8*pg){
   static int su[16],sv[16]; for(int i=0;i<nsp;i++){ su[i]=udiv(sp[i].tw<<16,sp[i].w?sp[i].w:1); sv[i]=udiv(sp[i].th<<16,sp[i].h?sp[i].h:1); } u8*L8=(u8*)line; const u8*dk=L.dark;
-  for(int y=0;y<cut;y++){ copy(still+y*240,line,240);
+  for(int y=top;y<cut;y++){ copy(still+y*240,line,240);
     for(int i=0;i<nsp;i++){ const Spr*s=sp+i; 
       if(s->shadow){ int hy=s->y+s->h-1-s->h/22,r=s->w>>1,ry=s->w/11+1,d=y-hy; if(d<0)d=-d; if(d<=ry&&r>0){ int cx=s->x+r,e=r-(d*d*r/(ry*ry)>>0)*3/4-((d&1)); for(int x=cx-e;x<cx+e;x++)if(x>=0&&x<240&&zb[x]>=s->z)L8[x]=dk[L8[x]]; } }
       int r=y-s->y; if(r<0||r>=s->h)continue; const u8*t=s->tex+(r*sv[i]>>16)*s->tw; int x=s->x,n=s->w,u=0,U=su[i],z=s->z; if(x<0){u=-x*U;n+=x;x=0;} if(x+n>240)n=240-x; u8*p=L8+x; int fx=s->fx;
