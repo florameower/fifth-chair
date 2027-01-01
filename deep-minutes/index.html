@@ -24,7 +24,7 @@
     <p class="over"><a href="../">The Fifth Chair</a></p>
     <h1>Deep Minutes</h1>
     <p class="lede">Four clerks climb through offices that didn't exist until you pressed the button. Somebody added a fifth chair to the minutes. Find out who, on paper if you can.</p>
-    <p class="alpha"><b>This is an alpha, the thirty-second build.</b> It's playable from start to finish, it's unfinished, and your saves may not survive the next build.</p>
+    <p class="alpha"><b>This is an alpha, the thirty-third build.</b> It's playable from start to finish, it's unfinished, and your saves may not survive the next build.</p>
   </header>
 
   <section class="play" aria-label="Play Deep Minutes">
@@ -52,13 +52,13 @@
         </div>
       </div>
     </div>
-    <p id="status" role="status">Loads about 3 MB. The game saves in this browser.</p>
+    <p id="status" role="status">Loads about 4 MB. The game saves in this browser.</p>
     <p class="actions">
       <button id="combo" type="button" data-live hidden>Save, or leave an activity</button>
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="deep-minutes.gba?v=32" download="deep-minutes.gba">Download the game (1.6 MB)</a>
+      <a class="get" href="deep-minutes.gba?v=33" download="deep-minutes.gba">Download the game (2 MB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>, and keep its file name the same so your save is found again.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -88,10 +88,11 @@
       <ul>
         <li>Two written chapters of the campaign, <i>Previously, on Murder, Inc.</i></li>
         <li>Rounds you put together yourself: five cases each, with invented floors, clues, disputes and a last question</li>
-        <li>Three kinds of job between cases, six careers, and racing, golf, fishing and a handheld with eight games for an afternoon off</li>
+        <li>Three kinds of job between cases, six careers, and racing, golf, fishing, a chase across planets and a handheld with eight games for an afternoon off</li>
         <li>Racing at three levels, with circuit and rally seasons, and room for six replays</li>
         <li>Rides to the next case with clerks who talk, strangers who get on, and a driver who lets you take the wheel</li>
-        <li>Songs composed as you play, some of them sung, in 40 styles</li>
+        <li>Songs composed as you play, some of them sung, in 40 styles, with words that turn gold as they're sung</li>
+        <li>A voice that reads the game aloud, off until you ask</li>
         <li>A shelf that keeps your last 30 finished expansions, each with an EP of up to five songs about it</li>
         <li>22 records to find, at shops on different planets</li>
         <li>Saving anywhere on a floor</li>
@@ -106,8 +107,9 @@
         <li>The music starts over when you come back from an activity.</li>
         <li>The guidance center opens between the cases of a round of your own, not in the written chapters.</li>
         <li>A replay you keep may stop playing when the racing changes in a later build. Rally stages kept before the nineteenth build all say P1.</li>
-        <li>So far only test robots have played the EPs, the shelf, the record shops, the golf tour, the new parts of the rides and the newest five handheld games.</li>
-        <li>Nobody has listened to the handheld's voice yet, so some words may come out odd.</li>
+        <li>So far only test robots have played the EPs, the shelf, the record shops, the golf tour, the new parts of the rides, the newest five handheld games, the chase and the song words in the corridors.</li>
+        <li>Nobody has listened to the handheld's voice or the whole game's yet, so some words may come out odd.</li>
+        <li>The voice doesn't read racing, golf, fishing, the chase or the rides yet.</li>
         <li>On the rides, raised railway lines still stutter, and nothing has an engine sound yet.</li>
         <li>In the bumper view, a car right in front can fill much of the screen.</li>
         <li>Every invented floor can be finished. Whether it's fun is a matter for the committee.</li>
@@ -136,10 +138,19 @@
       <dl>
         <dt>B</dt><dd>Choose who stands in front</dd>
         <dt>SELECT</dt><dd>The case file: what you've found so far</dd>
-        <dt>START</dt><dd>The map and the rule, careers, the radio, sound, and saving. <b>On the radio</b> has the words of the song and the EP of the story you're in. <b>Case file, and the last ending</b> lets you make the last case's or chapter's choices again and play on from there. Then go back to your floor, or start the one you're in over with a new trip</dd>
+        <dt>START</dt><dd>The map and the rule, careers, the radio, sound, and saving. <b>On the radio</b> has the words of the song and the EP of the story you're in, and waits for the next singer while the band plays alone. <b>How it runs</b> has the switches for the song words and for reading aloud. <b>Case file, and the last ending</b> lets you make the last case's or chapter's choices again and play on from there. Then go back to your floor, or start the one you're in over with a new trip</dd>
       </dl>
     </div>
     <figure><img src="img/corridor.png" width="720" height="480" loading="lazy" alt="A teal corridor with a green floor plate in front of a closed red grille. The four clerks' names run along the bottom."></figure>
+  </section>
+
+  <section class="mode" aria-labelledby="w">
+    <div>
+      <h2 id="w">Singing along, or being read to</h2>
+      <p>When somebody sings while you walk, their words run above the clerks' names, and each one turns gold as it's sung. The records window does the same when you hear a record before you buy it. <b>Song words</b> under START, <b>How it runs</b> turns them off.</p>
+      <p><b>Read everything aloud</b> is on the title page and under <b>How it runs</b>. It's off until you ask. Then it reads the menus, the pages and the disputes, and the singer waits while it talks. It shares one switch with the handheld, so if your handheld already reads aloud, the whole game will too.</p>
+    </div>
+    <figure><img src="img/words.png" width="720" height="480" loading="lazy" alt="A violet corridor with a closed grille at the end. Above the four clerks' names runs a line of a song, with the words already sung in gold."></figure>
   </section>
 
   <section class="mode" aria-labelledby="d">
@@ -176,6 +187,7 @@
         <dt>Serve a runaway</dt><dd>Chase a ship and steer with the D-pad. L and R sidestep. A stamps it when the lowest seal left is showing. B leans on it, which adds Heat. START pauses, and lets you give up and post the notice for a third of the fee.</dd>
         <dt>Carry a crate</dt><dd>Steer round the rocks with the same buttons. Every dent costs a fifth of the fee.</dd>
         <dt>The last floor again</dt><dd>Same floor, different employer.</dd>
+        <dt>A notice with no name on it</dt><dd>A runaway to follow across planets, when the docket has room for it. It doesn't use up a job. Serve the notice and you're paid. Let them go and they may tell you something about the next case.</dd>
         <dt>The guidance center</dt><dd>It suggests where to practice for the case ahead, against a named rival. Finish, and you borrow one career perk until the case is over. It's never required.</dd>
       </dl>
       <p>After each case, the records window sells records as well as coffee. Every planet has its own in stock, and you can hear one before you buy it. What you own plays on a station of its own during rides, and you can pick it for your next expansion.</p>
@@ -191,6 +203,7 @@
       <article><img src="img/race.png" width="720" height="480" loading="lazy" alt="A white car on a grey moonlit circuit, other cars ahead"><h3>Racing</h3><p>A drives, B brakes, and R is the handbrake, which swings the tail round a tight rally bend. SELECT switches between the view from behind and the bumper, START pauses. The line on the road is green for go, gold for lift, red for brake.</p></article>
       <article><img src="img/golf.png" width="720" height="480" loading="lazy" alt="A golfer on a moon with sixteen percent gravity, lining up a drive"><h3>Golf</h3><p>Left and Right aim, Up and Down set how far. A starts the swing, stops the power, then stops the strike. The meter gives you time, and most of all with Help on Easy. B looks at where it lands. Hold R with a direction to change club or bend the shot. Play 3, 9 or 18 holes, or pick Tour for a career that runs from cash prizes in the 1920s to today's play-offs. The tour saves after every hole.</p></article>
       <article><img src="img/fishing.png" width="720" height="480" loading="lazy" alt="A clerk in a hat fishing beside a flooded office district at night"><h3>Fishing</h3><p>A casts. When the float goes right under, press A, then hold it to reel. If a fish runs left, lean right. B changes the bait on the shore and twitches it in the water. There are fish all along the shore, so walk. Each permit has three goals, and the screen counts them.</p></article>
+      <article><img src="img/chase.png" width="720" height="480" loading="lazy" alt="A square on another planet under a pink sky, with people walking about. The menu offers the notice board, the ticket hall, lost property, departures and the file, and 59 hours are left"><h3>Last Known Address</h3><p>A chase across planets. Ask people what they saw, work out which of twelve suspects it is, and pick the right departure before the hours run out. Then put a name on the notice and race them for it. The four buttons put it in your coat, and it keeps its place.</p></article>
       <article><img src="img/alibi.png" width="720" height="480" loading="lazy" alt="A clerk in a red coat stands where a guard can see them, on the wrong side of a purple carpet"><h3>Solid Alibi</h3><p>On the handheld, Pocket Docket Color. A stealth puzzle: do every job twice, first in red to be noticed, then in grey to be nobody. A does what the line at the top says, B rewinds, R hurries, START has a hint.</p></article>
       <article><img src="img/rent.png" width="720" height="480" loading="lazy" alt="Households of small tenants stacked in an unfinished building, with the rent owed on each floor"><h3>Rent Control</h3><p>Also on the handheld. Every floor pays each time somebody moves in, and a full floor is evicted, so nearly finish everything. Left and Right choose, A and B turn, Up moves them in, Down hurries.</p></article>
       <article><img src="img/itemized.png" width="720" height="480" loading="lazy" alt="A clerk in a blue shirt in an office seen from above, standing on a red mug, with a paper clip across the room"><h3>Itemized</h3><p>On the handheld too. A small dungeon crawl: bring one thing back up, and declare the rest on every staircase, or don't. The D-pad walks and hits, A picks things up and takes the stairs, B opens your bag, R tells you about everybody in sight.</p></article>
@@ -237,9 +250,9 @@
     <h2 id="r">Where it's going</h2>
     <p>No dates. The Firm has been burned by dates.</p>
     <div class="road">
-      <div><h3>Done</h3><ul><li>The engine, the floor inventor and the machine that checks its work</li><li>Disputes, by paper or by muscle</li><li>Chapters one and two</li><li>Rounds of your own: five genres, five institutions, five twists</li><li>Jobs, careers and downtime</li><li>Rides to the next case, as a passenger or at the wheel, with stops for downtime</li><li>Making the last ending's choices again, and starting over with a new trip</li><li>Corridor lights that no longer blink</li><li>Racing with levels, seasons, replays and tracks for each planet</li><li>The guidance center</li><li>All eight handheld games, with an optional voice</li><li>The same buttons nearly everywhere</li><li>Clerks hired one at a time, and a line that explains every skill and item</li><li>Endless songs, with words that turn their own pages to follow the singer</li><li>The words of the song on the rides, with the driver still talking</li><li>A shelf of finished expansions, each with its own EP</li><li>Choosing the music of an expansion, and records to collect</li><li>Saving on the spot</li></ul></div>
+      <div><h3>Done</h3><ul><li>The engine, the floor inventor and the machine that checks its work</li><li>Disputes, by paper or by muscle</li><li>Chapters one and two</li><li>Rounds of your own: five genres, five institutions, five twists</li><li>Jobs, careers and downtime</li><li>Rides to the next case, as a passenger or at the wheel, with stops for downtime</li><li>Making the last ending's choices again, and starting over with a new trip</li><li>Corridor lights that no longer blink</li><li>Racing with levels, seasons, replays and tracks for each planet</li><li>The guidance center</li><li>All eight handheld games, with an optional voice</li><li>The same buttons nearly everywhere</li><li>Clerks hired one at a time, and a line that explains every skill and item</li><li>Endless songs, with words that turn their own pages to follow the singer</li><li>The words of the song on the rides, with the driver still talking</li><li>A shelf of finished expansions, each with its own EP</li><li>Choosing the music of an expansion, and records to collect</li><li>Words that turn gold as they're sung, while you walk</li><li>A chase across planets</li><li>An optional voice for the whole game</li><li>Saving on the spot</li></ul></div>
       <div><h3>Being worked on</h3><ul><li>Whatever this alpha turns up</li></ul></div>
-      <div><h3>Planned</h3><ul><li>Chapter three: the past, as it should have been. Costumes are provided</li><li>The rest of the campaign, eight chapters in all</li><li>A cockpit view for racing</li><li>Engine sounds and smoother scenery on the rides</li></ul></div>
+      <div><h3>Planned</h3><ul><li>Chapter three: the past, as it should have been. Costumes are provided</li><li>The rest of the campaign, eight chapters in all</li><li>A cockpit view for racing</li><li>Engine sounds and smoother scenery on the rides</li><li>The voice in racing, golf, fishing, the chase and on the rides</li></ul></div>
       <div><h3>Ideas, not promises</h3><ul><li>Rivals who remember the last time</li><li>A star map</li><li>More genres, institutions and twists</li><li>Strange beginnings you have to work your way out of</li></ul></div>
     </div>
   </section>
