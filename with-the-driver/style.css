@@ -26,7 +26,7 @@ h3{font-size:1.6rem;line-height:1.15;margin:.55em 0 .15em}
 .say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.4rem 3rem;align-items:end;margin:1.6rem 0 2.2rem}
 .say p{margin:0}.say .go{justify-self:start}
 .film{margin:0;position:relative}
-.film video{aspect-ratio:240/128;object-fit:cover;background:#000}
+.film video{aspect-ratio:3/2;background:#000}
 .small{font-size:1.1rem}
 .field{background:var(--field);color:#fdf9e6}
 .gates{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:2rem 0}
