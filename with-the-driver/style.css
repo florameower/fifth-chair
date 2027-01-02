@@ -1,0 +1,48 @@
+/* The page is the walk: it starts in the morning and ends the morning after. Each band is one flat color out of the game. */
+@font-face{font-family:Federo;src:url(../deep-minutes/fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(../deep-minutes/fonts/alegreya-sans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(../deep-minutes/fonts/alegreya-sans-700.woff2) format("woff2");font-display:swap}
+:root{--coat:#1c2140;--sky:#a5cdf6;--field:#295f2c;--dusk:#5d3a70;--night:#15183a;--space:#0a0c1f;--sun:#fff0c4;--board:#e6dfae;--chair:#dd6f4f;--display:Federo,"Gill Sans",Candara,sans-serif;--body:"Alegreya Sans","Gill Sans",Candara,sans-serif;--side:clamp(18px,5vw,64px)}
+*{box-sizing:border-box}
+html{background:var(--sky)}
+body{margin:0;font:400 1.25rem/1.5 var(--body);color:var(--coat)}
+.band{padding:clamp(3rem,7vw,5.5rem) var(--side)}
+.in{max-width:1120px;margin:auto}
+.skip{position:absolute;left:-999px;background:var(--coat);color:var(--sun);padding:.6em 1em;z-index:5}
+.skip:focus{left:8px;top:8px}
+p{margin:0 0 1rem;max-width:34em}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img,video{display:block;width:100%;height:auto;image-rendering:pixelated}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.1rem,9.2vw,7.2rem);line-height:.94;max-width:8.2em}
+h2{font-size:clamp(2.1rem,4.8vw,3.4rem);line-height:1.04;margin-bottom:.45em}
+h3{font-size:1.6rem;line-height:1.15;margin:.55em 0 .15em}
+.go{display:inline-block;background:var(--chair);color:#1a0f16;font:400 1.55rem/1 var(--display);padding:.68em 1.1em;text-decoration:none}
+.go:hover{background:var(--coat);color:var(--sun)}
+.morning{background:var(--sky);padding-top:clamp(1.2rem,3vw,2rem);padding-bottom:0}
+.where{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin:0 0 clamp(2rem,5vw,3.6rem);max-width:none}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.4rem 3rem;align-items:end;margin:1.6rem 0 2.2rem}
+.say p{margin:0}.say .go{justify-self:start}
+.film{margin:0;position:relative}
+.film video{aspect-ratio:240/128;object-fit:cover;background:#000}
+.small{font-size:1.1rem}
+.field{background:var(--field);color:#fdf9e6}
+.gates{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:2rem 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.dusk{background:var(--dusk);color:#fdf1e0}
+.night{background:var(--night);color:#e9ecff}
+.space{background:var(--space);color:#e4e8fb}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.2rem,3vw,2.4rem);margin:2rem 0 2.4rem}
+.also p{margin:0}
+.after{background:var(--sun)}
+.after ul{margin:0 0 2.6rem;padding-left:1.1em;max-width:38em}
+.after li{margin-bottom:.55em}
+.after li::marker{color:var(--chair)}
+.sign{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem 1.2rem;font:400 clamp(1.5rem,3vw,2rem)/1 var(--display);margin:0;max-width:none}
+.line{flex:1 1 20rem;border-bottom:3px solid var(--coat);display:flex;justify-content:center;padding-bottom:10px}
+footer{background:var(--sun);padding:0 var(--side) 3rem}
+footer p{max-width:60em;font-size:1.05rem}
+@media(max-width:820px){.say,.two{grid-template-columns:1fr}.gates{grid-template-columns:1fr 1fr}.also{grid-template-columns:1fr 1fr}.two figure,.two>img{order:2}}
+@media(max-width:520px){.also{grid-template-columns:1fr}}
