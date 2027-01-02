@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Build 37: a pre-release candidate of Deep Minutes you can play in your browser</title>
+<meta name="description" content="An early look at the next Deep Minutes: an epic about a driver and a folding chair, a career on a radio boat, a week of your own, and other games inside it. A pre-release candidate for Game Boy Advance, unfinished and full of things to find wrong. Play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deep Minutes, Build 37 (pre-release candidate)">
+<meta property="og:description" content="An early, unfinished look at the next Deep Minutes, on a Game Boy Advance. Play it in your browser.">
+<meta property="og:url" content="https://florameower.github.io/fifth-chair/build-37/">
+<meta property="og:image" content="https://florameower.github.io/fifth-chair/build-37/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two people look into the back of a truck at night. The line below says: What's in the back?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../deep-minutes/img/icon.png">
+<link rel="stylesheet" href="../deep-minutes/style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the instructions</a>
+<main>
+  <header>
+    <p class="over"><a href="../deep-minutes/">Deep Minutes</a></p>
+    <h1>Build 37</h1>
+    <p class="lede">The next Deep Minutes, before it's ready. Somebody has to drive a folding chair to somebody who will sign for it, and the Firm has put a good many other things in the same truck.</p>
+    <p class="alpha"><b>This is a pre-release candidate.</b> It's early, it's unfinished, and you should expect faults. So far only test robots have played it all through. For the steadier game, play <a href="../deep-minutes/">Deep Minutes, the alpha</a>, which stays as it is.</p>
+  </header>
+  <section class="play" aria-label="Play Build 37">
+    <div id="console" data-rom="deep-minutes-build-37.gba" data-name="deep-minutes-build-37" data-id="44170137" data-player="../deep-minutes/player/">
+      <div id="screen">
+        <div id="game"></div>
+        <button id="play" type="button"><span>Play Build 37</span></button>
+      </div>
+      <div id="pad" aria-label="Touch buttons">
+        <button type="button" class="l" data-b="10">L</button>
+        <button type="button" class="r" data-b="11">R</button>
+        <div class="cross">
+          <button type="button" class="up" data-b="4" aria-label="Up">▲</button>
+          <button type="button" class="left" data-b="6" aria-label="Left">◀</button>
+          <button type="button" class="right" data-b="7" aria-label="Right">▶</button>
+          <button type="button" class="down" data-b="5" aria-label="Down">▼</button>
+        </div>
+        <div class="ab">
+          <button type="button" class="b" data-b="0">B</button>
+          <button type="button" class="a" data-b="8">A</button>
+        </div>
+        <div class="mid">
+          <button type="button" data-b="2">SELECT</button>
+          <button type="button" data-b="3">START</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Loads about 6 MB. The game saves in this browser.</p>
+    <p class="actions"><button id="bring" type="button" hidden>Copy my Deep Minutes save here</button><button id="combo" type="button" data-live hidden>Save, or leave an activity</button><button class="setup" type="button" hidden>Set up controls</button><button id="full" type="button" data-live hidden>Full screen</button><button id="pic" type="button" data-live hidden>Save a picture</button><a class="get" href="deep-minutes-build-37.gba?v=9" download="deep-minutes-build-37.gba">Download the game (4 MB)</a></p>
+    <p class="note" id="brought" role="status"></p>
+    <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
+    <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
+  </section>
+  <section class="keys" aria-labelledby="k">
+    <h2 id="k">Which key is which</h2>
+    <table>
+      <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">D-pad</th><td>Arrow keys</td><td>Stick or D-pad</td></tr>
+        <tr><th scope="row">A</th><td>X</td><td>Right-hand button, A on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">B</th><td>Z</td><td>Bottom button, B on a Super Nintendo pad</td></tr>
+        <tr><th scope="row">L and R</th><td>Q and E</td><td>Shoulder buttons</td></tr>
+        <tr><th scope="row">START</th><td>Enter</td><td>Start or Menu</td></tr>
+        <tr><th scope="row">SELECT</th><td>V</td><td>Select or View</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="gp">Controllers work too. Plug one in and press any button.</span> On a phone, buttons appear under the game when you tap Play.</p>
+    <p class="note">A and B sit where they do on a real Game Boy Advance. On an Xbox-style controller that makes its B button A, and its A button B. <b>Set up controls</b> swaps them, or changes any button or key, and this browser remembers it for each controller.</p>
+    <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
+  </section>
+
+  <section class="mode" aria-labelledby="v">
+    <div>
+      <h2 id="v">Copy your save first</h2>
+      <p>Build 37 opens a save from Deep Minutes and moves it to a new layout. <b>After that, the alpha can't read it.</b> So let Build 37 have a copy, and keep the one you have.</p>
+      <dl>
+        <dt>On this page</dt><dd>This page keeps its own save and never touches the one on the Deep Minutes page. If you've played there in this browser, <b>Copy my Deep Minutes save here</b> appears under the game. Press it before you press Play. Your old save stays where it was.</dd>
+        <dt>With the download</dt><dd>Find the save beside your old game. It has the same name and ends in <b>.sav</b>. Make a copy, and name the copy <b>deep-minutes-build-37.sav</b>.</dd>
+        <dt>Without a save</dt><dd>There's nothing to do. Press Play.</dd>
+      </dl>
+      <p>A save you make here may not open in the build after this one.</p>
+    </div>
+    <figure><img src="img/title.png" width="720" height="480" loading="lazy" alt="The title: a red chair in front of a huge pale sun, and a menu with New bench, How this works, Read everything aloud, With the Driver: an epic, which is chosen, and On the air: a radio career"></figure>
+  </section>
+
+  <section id="start" class="mode" aria-labelledby="s">
+    <div>
+      <h2 id="s">Where to start</h2>
+      <p><b>With the Driver: an epic</b> is the campaign, in ten parts. It's on the title, and without a save it's already chosen. Press A.</p>
+      <p>You're born, which takes a form. Later on there's a delivery: one chair, half a mile, nine gates. You carry it yourself.</p>
+      <dl>
+        <dt>Up and Down</dt><dd>Walk. Left and Right turn</dd>
+        <dt>L</dt><dd>Put the chair down</dd>
+        <dt>B</dt><dd>Hurry</dd>
+        <dt>START</dt><dd>Pause. Hear or read what's been said, skip a part, start again, or go back to Deep Minutes. Your place is kept</dd>
+        <dt>SELECT</dt><dd>Read everything aloud, or stop</dd>
+      </dl>
+      <p><b>New bench</b> is Deep Minutes as you know it, with a new beginning. If you're in a hurry, press START there and choose the last row, <b>Skip to the new bench</b>.</p>
+    </div>
+    <figure><img src="img/furniture.png" width="720" height="480" loading="lazy" alt="An officer and a driver look into the back of a truck at night. The officer says: What's in the back?"></figure>
+  </section>
+
+  <section class="state" aria-label="What to expect">
+    <div>
+      <h2>What's new since the alpha</h2>
+      <ul>
+        <li><b>With the Driver:</b> the epic, with a truck of its own and three answers at the last gate</li>
+        <li><b>On the air, a radio career:</b> ten weeks as the whole staff of a boat with no sports rights. You race, rally or play golf, and then choose how the host tells it. It's on the title, and it has four endings</li>
+        <li><b>Racing:</b> cars wear down until they're serviced. Rallies are longer, with a service between stages, and Up calls the pits</li>
+        <li><b>Golf:</b> real rules, with fourteen clubs in the bag, out of bounds, lost balls and proper drops</li>
+        <li><b>Two special venues:</b> Retainer Pond, golf with an island green, and Waterfall Clause, a circuit with a blind drop. Each is one press left of number 1 in its menu</li>
+        <li><b>A week of your own:</b> Monday to Saturday, with a job, a floor and an evening each day, and eight ways to start</li>
+        <li><b>Three expansion cards:</b> Work Experience, Club with a waiting list, and You already work here</li>
+        <li><b>Full-length songs:</b> they stay short until you switch them, on a finished story's record or under On the radio</li>
+        <li><b>Fishing:</b> a song, a rod that gets better, and a weigh-in against your own clerks</li>
+        <li><b>Seven more things under Downtime, Elsewhere:</b> a trading ship on credit, flying jobs, the truck from Right of Way, a week of removals, all of Chain of Title, a game about owning the world for one to six players, and five chapters of a book to walk through or have read to you</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What's rough or unchecked</h2>
+      <ul>
+        <li>Only test robots have played it all through. If something is unfair, dull or broken, you may be the first to know.</li>
+        <li>It has been tested in an emulator, not on a real console.</li>
+        <li>Some screens draw slowly, the truck most of all.</li>
+        <li>Worn cars grip and brake worse until they're serviced. If you left a rally season in the middle, it goes on with more stages in each rally.</li>
+        <li>Golf no longer stops counting at twelve strokes, so a bad hole can be a long one.</li>
+        <li>In the radio career, the prices are guesses, and a second season repeats the first one's letters.</li>
+        <li>A finished week of your own goes on the shelf, but doesn't have a record yet.</li>
+        <li>The trading ship, the flying jobs, the removals, Chain of Title and the start-up page have no reading voice yet. Nobody has listened to all of the voice that's there.</li>
+        <li>Replays aren't kept any more. Press SELECT right after a race, a round of golf or a catch to watch it again.</li>
+        <li>Most games under Elsewhere have one way back: hold A, B, SELECT and START together. In the truck it's under START.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mode" aria-labelledby="f">
+    <div>
+      <h2 id="f">If something goes wrong</h2>
+      <p>Write down what you were doing, which part you were in, and what the screen said. <b>Save a picture</b> under the game keeps what you see.</p>
+      <p>If the game stops, reload the page and press Play. It goes back to where it last saved. To save by hand in Deep Minutes, hold <b>A, B, SELECT and START</b> together on a floor.</p>
+      <p>This page will change or go away when Build 37 is finished.</p>
+    </div>
+    <figure><img src="img/boat.png" width="720" height="480" loading="lazy" alt="A small boat at night, sending out radio waves under a yellow moon. The text says: Margin Radio needs staff. The pay is small, the boat is dry, and every word about you will be broadcast."></figure>
+  </section>
+
+  <footer>
+    <p>The steadier game is <a href="../deep-minutes/">Deep Minutes</a>. The first one is <a href="../">The Fifth Chair</a>, and <a href="../right-of-way/">Right of Way</a> has the truck on its own. All of them are free to play.</p>
+    <p class="note">All persons and firms here are fictional. Game Boy Advance and Super Nintendo are trademarks of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="../deep-minutes/player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="../deep-minutes/player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
+  </footer>
+</main>
+<script src="../controls.js?v=1"></script>
+<script src="../deep-minutes/play.js?v=4"></script>
+<script src="bring.js?v=1"></script>
+</body></html>
